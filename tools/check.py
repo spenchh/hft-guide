@@ -23,7 +23,10 @@ class Page(HTMLParser):
 pages={}
 for f in ROOT.rglob("*.html"):
     p=Page();p.feed(f.read_text(encoding="utf8"));pages[f]=p
-assert len(pages)==52,len(pages)
+assert len(pages)==54,len(pages)
+for f,p in pages.items():
+    for t in p.text:
+        assert not t.rstrip().endswith("."),(f,t)
 for f,p in pages.items():
     assert p.headings==1,(f,p.headings)
     assert len(p.checks)==len(set(p.checks)),f

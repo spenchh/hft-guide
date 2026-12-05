@@ -55,3 +55,13 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 @media (max-width: 480px) { section { padding-block: 2rem; } .timeline { margin-left: -.25rem; } .timeline li { grid-template-columns: 2.6rem minmax(0, 1fr); gap: 1rem; } .timeline::before { left: 3.05rem; } .bubble { padding: .75rem; border-radius: 1.1rem; } .month { font-size: .72rem; } .bubble .check-row { grid-template-columns: 1.55rem minmax(0,1fr); } }
 @media (prefers-reduced-motion: no-preference) { a { transition: text-decoration-color .15s; } }
 @media print { header, main, footer { max-width: none; } nav { border-bottom-color: #aaa; } section { padding-block: 1rem; } .bubble, .checklist li { break-inside: avoid; } .check { pointer-events: none; } }
+.home h1 { font-size: clamp(1.7rem, 5vw, 2.8rem); margin-bottom: 2rem; }
+.steps { margin: 0; padding-inline-start: 1.4rem; }
+.steps li { padding-inline-start: .35rem; }
+.steps li + li { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.steps li::marker { font: .85rem var(--mono); }
+.steps h3 { display: inline; margin: 0 .5rem 0 0; font-size: 1rem; font-weight: 600; }
+.steps h3 a { text-decoration: none; }
+.steps p { display: inline; }
+.steps .links { margin-top: .2rem; gap: 0 .9rem; }
+.more { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 3rem; }

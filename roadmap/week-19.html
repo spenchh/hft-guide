@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Week 19 · Apr 12-18">
-  <title>Ethernet transmit and feedback · FPGA Field Guide</title>
+  <title>Ethernet TX · FPGA Field Guide</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="../assets/style.css">
   <script defer src="../assets/app.js"></script>
@@ -14,7 +14,7 @@
 <body data-page="roadmap/week-19.html">
   <a class="skip" href="#main">Skip to content</a>
   <header><nav aria-label="Main"><a href="../index.html" aria-current="location">Roadmap</a><a href="../project/index.html">Project</a><a href="../reading/index.html">Reading</a></nav></header>
-  <main id="main"><section><p class="breadcrumb"><a href="april.html">April</a></p><h1>Ethernet transmit and feedback</h1><p class="lede">Week 19 · Apr 12-18</p><div class="table-wrap"><table><thead><tr><th scope="col">Project</th><th scope="col">Foundations</th><th scope="col">Interview/report</th><th scope="col">Buffer</th><th scope="col">Total</th></tr></thead><tbody><tr><td>8 h</td><td>2 h</td><td>1 h</td><td>1 h</td><td>12 h</td></tr></tbody></table></div><h2>Build</h2><p>Connect lab orders to the host simulator and return results. Verify exact bytes, checksums, pacing and link-reset behavior.</p><h2>Learn</h2><p>UDP addressing/checksums; TX valid/ready; route/hold reports.</p><h2>Pass condition</h2><p>One cable-connected run completes seed, update, NEW, ACK, partial FILL, CANCEL, CANCELED.</p><p class='note'>Conditional on G5; otherwise finish equivalent board replay and disclose transport limitation.</p><ul class="checklist"><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Complete the pass condition and save its evidence." data-check="week-19-0">[ ]</button><div class="item">Complete the pass condition and save its evidence.</div></div></li></ul><div class='links'><a href="week-18.html">Previous week</a><a href="week-20.html">Next week</a><a href="weeks.html">All weeks</a></div></section></main>
+  <main id="main" class=""><section><p class="breadcrumb"><a href="april.html">April</a></p><h1>Ethernet TX</h1><p class="lede">Week 19 · Apr 12-18</p><div class="table-wrap"><table><thead><tr><th scope="col">Project</th><th scope="col">Foundations</th><th scope="col">Interview/report</th><th scope="col">Buffer</th><th scope="col">Total</th></tr></thead><tbody><tr><td>8 h</td><td>2 h</td><td>1 h</td><td>1 h</td><td>12 h</td></tr></tbody></table></div><h2>Build</h2><p>Orders out + simulator responses</p><h2>Learn</h2><p>UDP checksums, TX handshake</p><h2>Check</h2><p>Seed → NEW → FILL → CANCEL</p><p class='note'>Use board replay if the link slips</p><ul class="checklist"><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Complete the pass condition and save its evidence" data-check="week-19-0">[ ]</button><div class="item">Complete the pass condition and save its evidence</div></div></li></ul><div class='links'><a href="week-18.html">Previous week</a><a href="week-20.html">Next week</a><a href="weeks.html">All weeks</a></div></section></main>
   <footer><a href="https://github.com/spenchh/hft-guide">Source</a></footer>
 </body>
 </html>

@@ -18,11 +18,11 @@
       "i": 0,
       "b": 1,
       "total": 6,
-      "title": "Scope and baseline",
-      "build": "Write the one-page success contract; record current tests and missing pieces.",
-      "learn": "DDCA Ch. 1: binary, hex, signed values; hand-decode one 31-byte quote.",
-      "pass": "A clean baseline log and one hand-checked byte fixture.",
-      "note": "No board required."
+      "title": "Scope",
+      "build": "Current RTL + one byte fixture",
+      "learn": "Binary, hex, signed values",
+      "pass": "Baseline command + hand-checked bytes",
+      "note": ""
     },
     {
       "n": 1,
@@ -32,11 +32,11 @@
       "i": 1,
       "b": 1,
       "total": 8,
-      "title": "Repair the starting point",
-      "build": "Run current decoder and capture tests; repair the undeclared expected_words reference before trusting the capture bench.",
-      "learn": "C++ compile/run, variables, functions, structs, arrays; DDCA 1-2 review.",
-      "pass": "A reproducible test command, honest pass/fail list, and byte-order notes.",
-      "note": "Short transition week; keep the work bounded."
+      "title": "Baseline",
+      "build": "Capture testbench + quote decoder",
+      "learn": "C++ basics, DDCA 1–2",
+      "pass": "Passing tests + byte order notes",
+      "note": "Short transition week"
     },
     {
       "n": 2,
@@ -46,11 +46,11 @@
       "i": 4,
       "b": 2,
       "total": 22,
-      "title": "C++ fundamentals and book vocabulary",
-      "build": "Build a tiny command-line replay of hand-written Add/Execute/Cancel/Delete events with STL containers.",
-      "learn": "C++ references, const, lifetime, vector, map, unordered_map; asymptotic costs. MIT 6.006 L1-2.",
-      "pass": "A 20-event book trace matches a manual ledger; quantities never go negative.",
-      "note": "Break week; interview preparation is included."
+      "title": "C++ + book",
+      "build": "Small C++ book + replay",
+      "learn": "STL, lifetime, Big-O",
+      "pass": "Manual 20-event trace matches",
+      "note": "Break week"
     },
     {
       "n": 3,
@@ -60,11 +60,11 @@
       "i": 2,
       "b": 2,
       "total": 20,
-      "title": "Binary parsing and an independent book",
-      "build": "Read ITCH framing and implement byte extraction for A/E/X/D plus directory/system state; compare an STL book with a slow vector ledger.",
-      "learn": "MIT 6.006 L3-4; CLRS 2-3, 10-11 selected. DDCA 3.2-3.4 and 4.1-4.4.",
-      "pass": "Known bytes produce exact fields; deleting the best quote reveals the next price.",
-      "note": "Holiday week; 20 hours is a ceiling."
+      "title": "ITCH parser",
+      "build": "A/E/X/D parsing + independent book",
+      "learn": "Hashing, sequential logic",
+      "pass": "Fields + best quotes match",
+      "note": "Holiday week"
     },
     {
       "n": 4,
@@ -74,11 +74,11 @@
       "i": 2,
       "b": 2,
       "total": 20,
-      "title": "Close the software trading loop",
-      "build": "Add best-level OBI, deterministic decisions, own-order IDs and a tiny simulator with ACK/reject/fill/cancel events.",
-      "learn": "MIT 6.006 L6-8 selected; heaps/BSTs/AVL balance. DDCA 3.5 and 4.5-4.9.",
-      "pass": "Replay produces book, signal, order and position logs; partial-fill/cancel race is deterministic.",
-      "note": "Keep the return-to-term transition light."
+      "title": "Software loop",
+      "build": "Book → OBI → orders → responses",
+      "learn": "Trees, heaps, HDL timing",
+      "pass": "Partial fill + cancel match",
+      "note": "Return-to-term week"
     },
     {
       "n": 5,
@@ -88,11 +88,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Historical input without hidden assumptions",
-      "build": "Add F/C/U in the software parser; obtain one sample or a small authorized excerpt; replay from a known empty state or complete seed.",
-      "learn": "Dynamic-array/hash/heap exercises; ITCH replaces; memory ownership and invalidated references.",
-      "pass": "A selected historical prefix reconstructs without unknown order IDs; unsupported cases are logged.",
-      "note": "Winter classes begin Jan 4; do not budget a break week."
+      "title": "Historical replay",
+      "build": "F/C/U in C++ + a known-state trace",
+      "learn": "Dynamic arrays, collisions, replaces",
+      "pass": "No unknown IDs or silent skips",
+      "note": "Winter classes start"
     },
     {
       "n": 6,
@@ -102,11 +102,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Golden-model release and access gate",
-      "build": "Freeze C++ v1, fixtures and regression output. Record peak live orders, distinct prices and burst shape. Pin the Vivado/IP versions; schedule a future board session.",
-      "learn": "DDCA 5.2/5.3.1/5.4-5.6; first setup/hold exercises.",
-      "pass": "G1: deterministic one-command software loop, independent checks, declared profile and measured capacity needs.",
-      "note": "Confirm later board access by this gate; device license is user-confirmed, Ethernet IP capability still needs a build."
+      "title": "Golden model",
+      "build": "Reference model + occupancy report",
+      "learn": "Arithmetic, fixed point, memory",
+      "pass": "One-command replay by Jan 17",
+      "note": "Confirm the next board session"
     },
     {
       "n": 7,
@@ -116,11 +116,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Design the bounded implementation",
-      "build": "Write a fixed-capacity C++ v2 and a cycle/memory contract; choose supported order and price capacities from the traces.",
-      "learn": "UG573 synchronous RAM/collisions; UG901 inference; STA Day 01/02.",
-      "pass": "v2 matches v1 within limits; every overflow and unsupported event has an explicit fault result.",
-      "note": "Use any board session only for a generated example, clock/ILA, and link audit; cap initial debugging."
+      "title": "RTL plan",
+      "build": "Fixed-capacity model + memory layout",
+      "learn": "BRAM reads, collisions, inference",
+      "pass": "Bounded model matches reference",
+      "note": ""
     },
     {
       "n": 8,
@@ -131,10 +131,10 @@
       "b": 1,
       "total": 8,
       "title": "Streaming parser",
-      "build": "Implement a small ITCH streaming parser and length/framing checks using independent byte fixtures.",
-      "learn": "DDCA 4.9; cocotb timing model; rolling-byte-window exercise only if needed.",
-      "pass": "Every supported field matches under byte alignment changes, valid gaps and malformed lengths.",
-      "note": "Provisional midterm reserve: move this light week to the actual exam week."
+      "build": "ITCH fields + length checks",
+      "learn": "cocotb timing, byte assembly",
+      "pass": "Alignment + malformed-length tests",
+      "note": "Midterm buffer"
     },
     {
       "n": 9,
@@ -144,11 +144,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Order lookup and update engine",
-      "build": "Implement bounded order lookup for A/E/X/D and quantity/side/price storage; serialize updates initially.",
-      "learn": "Hash collisions, tombstones or another declared lookup design; Sutherland width/signedness topics.",
-      "pass": "Add, partial execute, partial cancel and delete match golden state; collisions and full capacity are tested.",
-      "note": "Baseline is controlled offered load; no line-rate claim."
+      "title": "Order lookup",
+      "build": "Order ID lookup + A/E/X/D updates",
+      "learn": "Hash collisions, widths",
+      "pass": "Adds, executes, cancels, deletes match",
+      "note": ""
     },
     {
       "n": 10,
@@ -158,11 +158,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Price levels and best quotes",
-      "build": "Add level aggregates and best-price tracking; handle consecutive updates to the same order or price.",
-      "learn": "Same-edge state-table exercise, UG573 collision behavior, Small FIFO as needed.",
-      "pass": "G2: RTL book matches v2 after every commit, including removing the best level and reusing a slot.",
-      "note": "Recheck spring workload when courses become viewable; preserve the same hour cap."
+      "title": "Price levels",
+      "build": "Level quantities + best bid/ask",
+      "learn": "Same-address updates, FIFO",
+      "pass": "Book matches after every update",
+      "note": "Parser/book gate · Feb 14"
     },
     {
       "n": 11,
@@ -172,11 +172,11 @@
       "i": 1,
       "b": 1,
       "total": 8,
-      "title": "Fault behavior and capacity",
-      "build": "Implement gap, reset, unknown-reference, underflow and capacity fault behavior; add F/C/U only if the base book is already stable.",
-      "learn": "STA reset/CDC basics; invariants and off-by-one boundaries.",
-      "pass": "Faulted inputs cannot silently change accepted book state or enable a new trade.",
-      "note": "Second provisional winter midterm reserve."
+      "title": "Faults",
+      "build": "Gaps, resets, capacity, unknown IDs",
+      "learn": "CDC, reset, invariants",
+      "pass": "Bad inputs cannot corrupt accepted state",
+      "note": "Midterm buffer"
     },
     {
       "n": 12,
@@ -186,11 +186,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Signal and decision RTL",
-      "build": "Add best-level OBI thresholding, widened signed arithmetic, hold behavior, and simple position/outstanding limits.",
-      "learn": "DDCA fixed-point/comparator sections; Gould-Bonart introduction; threshold-boundary drills.",
-      "pass": "C++ and RTL agree at positive/negative thresholds, zero depth, missing side and maximum quantity.",
-      "note": "Use one signal; defer deeper OBI and microprice."
+      "title": "OBI + decision",
+      "build": "Integer OBI + buy/sell/hold",
+      "learn": "Fixed point, signed arithmetic",
+      "pass": "Threshold + overflow cases match",
+      "note": "One signal"
     },
     {
       "n": 13,
@@ -200,11 +200,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Order encoding and response state",
-      "build": "Implement the small lab NEW/CANCEL/ACK/REJECT/FILL/CANCELED wire profile and one active own order.",
-      "learn": "FIFO/backpressure, event arbitration, risk reservation, cancel-pending state.",
-      "pass": "A partial fill followed by cancel, including a fill while cancel is pending, ends with correct position/exposure.",
-      "note": "The lab protocol is documented separately from Nasdaq OUCH."
+      "title": "Orders",
+      "build": "NEW/CANCEL + ACK/FILL handling",
+      "learn": "Arbitration, queues, risk state",
+      "pass": "Fill during cancel gives the right state",
+      "note": "Lab protocol"
     },
     {
       "n": 14,
@@ -214,11 +214,11 @@
       "i": 1,
       "b": 1,
       "total": 6,
-      "title": "Freeze the simulation baseline",
-      "build": "Run the whole feed-to-order-to-response loop and save a baseline waveform. Make a short bug list rather than add features.",
-      "learn": "Review the weakest DDCA/STA concept and one C++ trace.",
-      "pass": "G3: one end-to-end synthetic run is bit-exact; remaining blockers are reproduced.",
-      "note": "Classes end Mar 13; protect finals preparation. WCAS reading dates do not cancel engineering classes."
+      "title": "Simulation baseline",
+      "build": "Full synthetic replay + waveform",
+      "learn": "Weak-topic review",
+      "pass": "End-to-end C++/RTL match",
+      "note": "Keep finals prep light"
     },
     {
       "n": 15,
@@ -228,11 +228,11 @@
       "i": 0,
       "b": 1,
       "total": 3,
-      "title": "Finals maintenance",
-      "build": "Keep the regression runnable; write a restart note and back up the exact passing revision.",
-      "learn": "One short review only.",
-      "pass": "No new feature dependency is introduced.",
-      "note": "Winter exams Mar 15-20. The 3 hours are optional; dropping them is acceptable."
+      "title": "Finals",
+      "build": "Regression + restart note",
+      "learn": "One short review",
+      "pass": "Passing revision saved",
+      "note": "Three optional hours"
     },
     {
       "n": 16,
@@ -242,11 +242,11 @@
       "i": 2,
       "b": 2,
       "total": 22,
-      "title": "Full integration sprint",
-      "build": "Integrate framed input, book, signal, order state and host simulator. Run a broad regression; synthesize the core and build the board replay wrapper.",
-      "learn": "UG900/901/903/904 relevant workflow; counter/ILA control; timing-report interpretation.",
-      "pass": "G4: complete bounded system passes in simulation and has a reproducible placed/routed baseline.",
-      "note": "Break week: hardware only if physically available; otherwise prepare all files and reports."
+      "title": "Integration",
+      "build": "Full core + routed board wrapper",
+      "learn": "Vivado constraints + reports",
+      "pass": "Repeatable regression + routed baseline",
+      "note": "Spring break"
     },
     {
       "n": 17,
@@ -256,11 +256,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "VCU118 replay demo",
-      "build": "Load a known BRAM/UART replay trace, collect book/order results and compare with the C++ trace; use a host-assist session only if authorized.",
-      "learn": "UG908 hardware manager/ILA; reset and clock-domain diagram.",
-      "pass": "Hardware results match the same golden trace, with bitstream/build identity recorded.",
-      "note": "Spring starts Tue Mar 30 with a Monday schedule; shift Tuesday's proposed project block."
+      "title": "Board replay",
+      "build": "Golden trace from BRAM/UART",
+      "learn": "ILA, reset, clocks",
+      "pass": "Board outputs match the reference",
+      "note": "Board access needed"
     },
     {
       "n": 18,
@@ -270,11 +270,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Ethernet receive integration",
-      "build": "Use the generated MAC example and controlled host sender; add or reuse static Ethernet/IPv4/UDP services and Mold framing.",
-      "learn": "PG210 RX status, tkeep/tlast, no RX ready; UG1224 lane/reference-clock mapping.",
-      "pass": "Known packets cross the cable into the core; invalid frames and queue overflow are counted and handled.",
-      "note": "G5: if no dependable physical link by Apr 11, protect replay-based completion."
+      "title": "Ethernet RX",
+      "build": "Known frames into the core",
+      "learn": "PG210 RX + board mapping",
+      "pass": "Bytes, errors, overflow handled",
+      "note": "Link gate · Apr 11"
     },
     {
       "n": 19,
@@ -284,11 +284,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Ethernet transmit and feedback",
-      "build": "Connect lab orders to the host simulator and return results. Verify exact bytes, checksums, pacing and link-reset behavior.",
-      "learn": "UDP addressing/checksums; TX valid/ready; route/hold reports.",
-      "pass": "One cable-connected run completes seed, update, NEW, ACK, partial FILL, CANCEL, CANCELED.",
-      "note": "Conditional on G5; otherwise finish equivalent board replay and disclose transport limitation."
+      "title": "Ethernet TX",
+      "build": "Orders out + simulator responses",
+      "learn": "UDP checksums, TX handshake",
+      "pass": "Seed → NEW → FILL → CANCEL",
+      "note": "Use board replay if the link slips"
     },
     {
       "n": 20,
@@ -298,11 +298,11 @@
       "i": 1,
       "b": 1,
       "total": 8,
-      "title": "Acceptance and load envelope",
-      "build": "Run capacity, malformed input, duplicate/gap, stale data, reset, backpressure and queue-overflow cases.",
-      "learn": "STA coverage, exceptions, clock interaction and CDC review.",
-      "pass": "G6: baseline acceptance matrix passes; setup and hold meet declared constraints; load envelope is stated.",
-      "note": "Provisional spring midterm reserve."
+      "title": "Acceptance",
+      "build": "Capacity, faults, reset, load",
+      "learn": "Timing coverage + CDC",
+      "pass": "Regression + setup/hold pass",
+      "note": "Midterm buffer"
     },
     {
       "n": 21,
@@ -312,11 +312,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "Measure a defensible baseline",
-      "build": "Measure named-event cycles, core initiation interval, sustained rate, occupancy and drops; archive timing/utilization reports.",
-      "learn": "CAQA performance measurement; latency versus throughput, min/median/p99/max.",
-      "pass": "A results table separates simulation, routed estimates and measured board results.",
-      "note": "Core functionality freezes here; no new venue or factor."
+      "title": "Baseline numbers",
+      "build": "Cycles, rate, occupancy, resources",
+      "learn": "Latency vs throughput",
+      "pass": "Named endpoints + repeatable workload",
+      "note": "Freeze features"
     },
     {
       "n": 22,
@@ -326,11 +326,11 @@
       "i": 1,
       "b": 1,
       "total": 12,
-      "title": "One optimization experiment",
-      "build": "Use the critical path to choose one change: arithmetic width, lookup organization, best-price logic, buffering or pipeline placement.",
-      "learn": "UG906/949 relevant critical-path and congestion guidance.",
-      "pass": "Same workload remains correct; compare cycles, ns, throughput, slack and resources; revert if worse.",
-      "note": "Do one strong comparison before considering another."
+      "title": "Optimization",
+      "build": "One change from the critical path",
+      "learn": "UG906 + UG949",
+      "pass": "Same outputs, measured tradeoff",
+      "note": ""
     },
     {
       "n": 23,
@@ -340,11 +340,11 @@
       "i": 2,
       "b": 1,
       "total": 8,
-      "title": "Reproduce and explain",
-      "build": "Repeat baseline versus candidate with the same settings; draft the architecture and verification report.",
-      "learn": "Explain one trace, one bug and one tradeoff aloud; one timed DSA review.",
-      "pass": "Results are reproducible and claims match the evidence level.",
-      "note": "Second provisional spring midterm reserve; one measured change is enough."
+      "title": "Repeat + explain",
+      "build": "Baseline/candidate comparison + report",
+      "learn": "One trace, one bug, one tradeoff",
+      "pass": "Results repeat with the same settings",
+      "note": "Midterm buffer"
     },
     {
       "n": 24,
@@ -354,11 +354,11 @@
       "i": 3,
       "b": 1,
       "total": 12,
-      "title": "Release the recruiting demo",
-      "build": "Clean-clone build, final regression, final board/replay demonstration, report, diagrams, short recording and limitations.",
-      "learn": "Mock hardware/system interview and a fresh C++ problem.",
-      "pass": "G7: demo and report are complete by May 23; all required artifacts are accessible.",
-      "note": "Stop project expansion after this gate."
+      "title": "Demo + report",
+      "build": "Clean rebuild + demo + results",
+      "learn": "Hardware + C++ mock",
+      "pass": "Release ready by May 23",
+      "note": "Stop expanding scope"
     },
     {
       "n": 25,
@@ -368,11 +368,11 @@
       "i": 4,
       "b": 1,
       "total": 10,
-      "title": "Recruiting packet and repair buffer",
-      "build": "Polish evidence-backed resume bullets, README, demo script and application links; repair only release blockers.",
-      "learn": "One RTL/STA mock and one C++/systems mock; targeted weak-topic review.",
-      "pass": "A reviewer can build/run the project and understand the measurements without this chat.",
-      "note": "Maintain coursework and use extra time only on a concrete release blocker."
+      "title": "Recruiting",
+      "build": "README, resume, demo links",
+      "learn": "RTL/STA + C++ mock",
+      "pass": "Another person can build and run it",
+      "note": "Release fixes only"
     },
     {
       "n": 26,
@@ -382,11 +382,11 @@
       "i": 1,
       "b": 1,
       "total": 4,
-      "title": "Final check and handoff",
-      "build": "Run one small smoke test, verify source/report links, and save the next interview practice action.",
-      "learn": "Explain the design in 2 minutes and 10 minutes; no new reading track.",
-      "pass": "June 5: ready to show the latest verified release; June 7 finals stay protected.",
-      "note": "Classes end Jun 5; this is a light closeout week."
+      "title": "Closeout",
+      "build": "Smoke test + link check",
+      "learn": "Two-minute project walkthrough",
+      "pass": "Ready by Jun 5",
+      "note": "Keep June exams clear"
     }
   ]
 }
