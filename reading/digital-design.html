@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn the specification into a circuit.">
+  <title>Digital design + SystemVerilog · FPGA Field Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body data-page="reading/digital-design.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Main"><a href="../index.html">Roadmap</a><a href="../project/index.html">Project</a><a href="index.html" aria-current="location">Reading</a></nav></header>
+  <main id="main"><section><p class="breadcrumb"><a href="index.html">Reading</a></p><h1>Digital design + SystemVerilog</h1><p class="lede">Turn the specification into a circuit.</p><p class='note'>22 focused hours, plus the RTL project.</p><h2>DDCA sequence</h2><p>Use the full Harris &amp; Harris RISC-V edition. Ch. 1 number representation: 2 h; Ch. 2 combinational logic: 3 h; Ch. 3 sequential design and timing: 6 h; Ch. 4 HDL: 5 h; Ch. 5 building blocks: 4 h; Ch. 8 memory systems: 2 h.</p><h2>Important sections</h2><p>3.2–3.4 registers/FSMs; 3.5 setup/hold/skew/metastability; 4.1–4.9 modeling and tests; 5.2 arithmetic; 5.3.1 fixed point; 5.4 counters; 5.5 memory; 5.6 logic arrays; 8.1–8.3 hierarchy/cache basics.</p><h2>References</h2><p>Sutherland&#x27;s RTL Modeling with SystemVerilog is for the current modeling topic. Common_Gotchas is a bug reference. Mehta&#x27;s SystemVerilog Assertions and Functional Coverage is for selected invariants, not a separate full verification course.</p><h2>Practice</h2><p>Draw a waveform before running simulation. Build a synchronous FIFO and a round-robin arbiter, estimate their hardware and inspect synthesis. Use an asynchronous FIFO after the CDC fundamentals.</p><h2>Scope</h2><p>Chapters 6–7 and a full CPU implementation are optional references after the basic datapath is understood. A file containing only the DDCA implementation appendix is not the full textbook.</p><h2>Check your understanding</h2><ul class="checklist"><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Explain the registers, combinational logic and critical path implied by your RTL." data-check="reading-check-digital-design-0">[ ]</button><div class="item">Explain the registers, combinational logic and critical path implied by your RTL.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Write a self-checking test that observes settled outputs." data-check="reading-check-digital-design-1">[ ]</button><div class="item">Write a self-checking test that observes settled outputs.</div></div></li></ul><div class='links'><a href="https://pages.hmc.edu/harris/ddca/ddcarv.html">Harris &amp; Harris</a><a href="https://hdlbits.01xz.net/wiki/Main_Page">HDLBits</a><a href="https://logi-code.com/challenge/sync-fifo/">FIFO exercise</a><a href="https://docs.cocotb.org/en/stable/timing_model.html">cocotb timing</a><a href="../roadmap/weeks.html">Weekly plan</a></div></section></main>
+  <footer><a href="https://github.com/spenchh/hft-guide">Source</a></footer>
+</body>
+</html>

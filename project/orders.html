@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Close the loop with an external simulator.">
+  <title>Orders and responses · FPGA Field Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body data-page="project/orders.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Main"><a href="../index.html">Roadmap</a><a href="index.html" aria-current="location">Project</a><a href="../reading/index.html">Reading</a></nav></header>
+  <main id="main"><section><p class="breadcrumb"><a href="index.html">Project</a></p><h1>Orders and responses</h1><p class="lede">Close the loop with an external simulator.</p><h2>Baseline</h2><p>Use a small documented lab NEW/CANCEL protocol and ACK/REJECT/FILL/CANCELED responses. Keep one active own order, unique IDs, private position and outstanding exposure.</p><h2>Lifecycle</h2><p>Reserve risk before a NEW leaves the core. Handle partial fills, cancellation pending, a fill while cancellation is pending, duplicate/stale responses and an unknown send outcome.</p><h2>Transport</h2><p>Carry the lab messages over UDP after Ethernet is ready. The lab protocol is not Nasdaq OUCH. Exact OUCH payloads and SoupBinTCP/TCP are separate later milestones.</p><h2>Budget and timing</h2><p>The software loop appears over winter break; March closes the RTL feedback loop. Target a bit-exact simulation before winter finals.</p><h2>Pass conditions</h2><ul class="checklist"><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="NEW → ACK → partial FILL → CANCEL → CANCELED reconciles exactly." data-check="project-check-orders-0">[ ]</button><div class="item">NEW → ACK → partial FILL → CANCEL → CANCELED reconciles exactly.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Cancel-pending fills update remaining quantity and position correctly." data-check="project-check-orders-1">[ ]</button><div class="item">Cancel-pending fills update remaining quantity and position correctly.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Unknown outcomes inhibit new requests and retain uncertain exposure." data-check="project-check-orders-2">[ ]</button><div class="item">Unknown outcomes inhibit new requests and retain uncertain exposure.</div></div></li></ul><div class='links'><a href="../roadmap/weeks.html">Weekly allocations</a><a href="../reading/index.html">Reading</a></div></section></main>
+  <footer><a href="https://github.com/spenchh/hft-guide">Source</a></footer>
+</body>
+</html>

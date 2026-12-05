@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One small signal, with exact arithmetic.">
+  <title>OBI and decision · FPGA Field Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body data-page="project/signal.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Main"><a href="../index.html">Roadmap</a><a href="index.html" aria-current="location">Project</a><a href="../reading/index.html">Reading</a></nav></header>
+  <main id="main"><section><p class="breadcrumb"><a href="index.html">Project</a></p><h1>OBI and decision</h1><p class="lede">One small signal, with exact arithmetic.</p><h2>Signal</h2><p>At the best level, OBI = (Qbid − Qask) / (Qbid + Qask) when the sum is positive. Begin with one threshold such as ±1/4 and define buy, sell, hold and equality behavior.</p><h2>Hardware</h2><p>A threshold comparison can use 4 × (Qbid − Qask) against ±(Qbid + Qask). Widen signed operands before subtraction or shifting. Define zero depth, missing side, invalid book and stale data.</p><h2>Evaluation</h2><p>Use a later time window to test the fixed rule against the next distinct midprice move. Report sample count, class balance, the no-signal fraction and a simple baseline. A prediction result is not a realistic execution or profitability result.</p><h2>Budget and timing</h2><p>The C++ rule is fixed before RTL. February adds the integer signal and risk-aware decision. Deeper OBI, order-flow imbalance and microprice are extensions.</p><h2>Pass conditions</h2><ul class="checklist"><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="C++ and RTL match at both threshold boundaries." data-check="project-check-signal-0">[ ]</button><div class="item">C++ and RTL match at both threshold boundaries.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Maximum values cannot overflow into the wrong decision." data-check="project-check-signal-1">[ ]</button><div class="item">Maximum values cannot overflow into the wrong decision.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="An invalid or missing-sided book cannot trigger a new order." data-check="project-check-signal-2">[ ]</button><div class="item">An invalid or missing-sided book cannot trigger a new order.</div></div></li></ul><div class='links'><a href="../roadmap/weeks.html">Weekly allocations</a><a href="../reading/index.html">Reading</a><a href="https://arxiv.org/abs/1512.03492">Gould &amp; Bonart</a><a href="https://questdb.com/blog/order-book-imbalance-analysis/">OBI example</a></div></section></main>
+  <footer><a href="https://github.com/spenchh/hft-guide">Source</a></footer>
+</body>
+</html>

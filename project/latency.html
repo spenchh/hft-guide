@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cycles, clock period and explicit wait time.">
+  <title>Latency calculator · FPGA Field Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body data-page="project/latency.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Main"><a href="../index.html">Roadmap</a><a href="index.html" aria-current="location">Project</a><a href="../reading/index.html">Reading</a></nav></header>
+  <main id="main"><section><p class="breadcrumb"><a href="implementation.html">FPGA and optimization</a></p><h1>Latency calculator</h1><p class="lede">Cycles, clock period and explicit wait time.</p><div class="calculator"><label>Clock (MHz)<input id="clock" type="number" value="156.25" min="0.01" step="0.01"></label><label>Pipeline cycles<input id="cycles" type="number" value="6" min="1" step="1"></label><label>Wait cycles<input id="wait" type="number" value="0" min="0" step="1"></label></div><output id="latency" for="clock cycles wait" aria-live="polite"></output><p class="note">This calculates cycles × clock period. It does not measure a routed implementation or include unmodeled MAC, PHY, network or host delay. State the two endpoints beside every measured number.</p></section></main>
+  <footer><a href="https://github.com/spenchh/hft-guide">Source</a></footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Historical or simulated ITCH, with a declared profile.">
+  <title>Market-data decoding · FPGA Field Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body data-page="project/feed.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Main"><a href="../index.html">Roadmap</a><a href="index.html" aria-current="location">Project</a><a href="../reading/index.html">Reading</a></nav></header>
+  <main id="main"><section><p class="breadcrumb"><a href="index.html">Project</a></p><h1>Market-data decoding</h1><p class="lede">Historical or simulated ITCH, with a declared profile.</p><h2>Input</h2><p>Read offline ITCH from a known state and preserve actual message bytes when repacketizing. A random middle-of-day excerpt is not self-initializing. MoldUDP64 and offline-file framing are separate layers.</p><h2>Profile</h2><p>Software handles A/F/E/C/X/D/U and required readiness/directory state. Start RTL with A/E/X/D. Add F/C/U only after the base is verified. Stop on unsupported state-changing events rather than silently dropping them.</p><h2>Verify</h2><p>Hand-decoded bytes, every alignment in a 64-bit word, multiple messages per datagram, partial final beats, malformed lengths, gaps, duplicates and wrong session.</p><h2>Budget and timing</h2><p>Software parsing begins in December; streaming RTL begins in late January. Use the exact weekly allocations rather than treating this as another independent hour budget.</p><h2>Pass conditions</h2><ul class="checklist"><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Every decoded field matches a hand-checked fixture." data-check="project-check-feed-0">[ ]</button><div class="item">Every decoded field matches a hand-checked fixture.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Malformed framing cannot update the book." data-check="project-check-feed-1">[ ]</button><div class="item">Malformed framing cannot update the book.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="The feed profile, sequence policy and startup/reseed procedure are written down." data-check="project-check-feed-2">[ ]</button><div class="item">The feed profile, sequence policy and startup/reseed procedure are written down.</div></div></li></ul><div class='links'><a href="../roadmap/weeks.html">Weekly allocations</a><a href="../reading/index.html">Reading</a><a href="https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf">ITCH 5.0</a><a href="https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/moldudp64.pdf">MoldUDP64</a><a href="https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/">Sample data</a></div></section></main>
+  <footer><a href="https://github.com/spenchh/hft-guide">Source</a></footer>
+</body>
+</html>

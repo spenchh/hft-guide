@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn the system around the datapath.">
+  <title>Architecture + OS + networking · FPGA Field Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body data-page="reading/systems.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Main"><a href="../index.html">Roadmap</a><a href="../project/index.html">Project</a><a href="index.html" aria-current="location">Reading</a></nav></header>
+  <main id="main"><section><p class="breadcrumb"><a href="index.html">Reading</a></p><h1>Architecture + OS + networking</h1><p class="lede">Learn the system around the datapath.</p><p class='note'>12 focused hours: networking 5, OS 4, architecture 3.</p><h2>Networking</h2><p>Ethernet/IP/UDP/TCP responsibilities; lengths/checksums; offline versus Mold framing; sequencing and gap recovery; static isolated lab addressing; MAC RX/TX behavior. Draw the packet and clock-domain boundaries.</p><h2>Operating systems</h2><p>Use OSTEP Ch. 4–5 processes/API, 13–14 address spaces/memory API, 18 paging and 26–28 threads/locks selectively. Explain stack/heap, lifetime, a page fault and a data race. Start the replay tool single-threaded.</p><h2>Architecture</h2><p>CAQA seventh edition: 1.9–1.10 performance and quantitative principles, selected Appendix B cache basics, and Appendix C.1–C.3 pipeline hazards.</p><h2>Lectures</h2><p>Use ETH architecture or the supplied OS lecture series to clarify the same topic being studied. They replace reading time rather than adding full parallel courses. DDCA foundations come first.</p><h2>Check your understanding</h2><ul class="checklist"><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Explain latency versus throughput, locality and a speedup limit." data-check="reading-check-systems-0">[ ]</button><div class="item">Explain latency versus throughput, locality and a speedup limit.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Walk a market message from a host byte buffer through Ethernet to the FPGA." data-check="reading-check-systems-1">[ ]</button><div class="item">Walk a market message from a host byte buffer through Ethernet to the FPGA.</div></div></li></ul><div class='links'><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a><a href="https://www.youtube.com/watch?v=7I-JOd51ctA&amp;list=PL5Q2soXY2Zi8tTLVb-9CUHcfKXLWESjOD">ETH lectures</a><a href="../roadmap/weeks.html">Weekly plan</a></div></section></main>
+  <footer><a href="https://github.com/spenchh/hft-guide">Source</a></footer>
+</body>
+</html>

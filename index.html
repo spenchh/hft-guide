@@ -5,94 +5,16 @@
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#ffffff">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FPGA study plan and simulated trading pipeline.">
-  <title>FPGA Field Guide</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Code+Pro:wght@400;600&display=swap">
-  <style>
-    :root { color-scheme: only light; --mono: "Source Code Pro", monospace; --line: color-mix(in srgb, currentColor 24%, transparent); }
-    * { box-sizing: border-box; }
-    body { margin: 0; color: #151515; background: #ffffff; font: 1.125rem/1.5 "EB Garamond", Garamond, Georgia, serif; }
-    header, footer { max-width: 60rem; margin: auto; padding: 1rem; }
-    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); font: .875rem/1.5 var(--mono); }
-    a { color: inherit; text-underline-offset: .2em; }
-    main { max-width: 41rem; margin: auto; padding-inline: 1.25rem; }
-    section { padding-block: 3rem; }
-    section + section { border-top: 1px solid var(--line); }
-    h1, h2 { text-align: center; font: 400 clamp(1.7rem, 5vw, 2.8rem)/1.15 var(--mono); margin: 0 0 2rem; letter-spacing: -.045em; }
-    h3, strong, summary, output { font-family: var(--mono); }
-    .steps { margin: 0; padding-inline-start: 1.4rem; }
-    .steps li { padding-inline-start: .35rem; }
-    .steps li + li { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
-    .steps li::marker { font: .85rem var(--mono); }
-    .steps h3 { display: inline; margin: 0 .5rem 0 0; font-size: 1rem; }
-    .steps p { display: inline; }
-    .links { display: flex; flex-wrap: wrap; gap: 0 .9rem; margin-top: .2rem; font-size: 1rem; }
-    details { margin-top: 2rem; }
-    summary { cursor: pointer; font-size: .9rem; }
-    .calculator { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; margin-top: 1rem; }
-    label { display: grid; }
-    input { width: 100%; padding: .3rem; font: inherit; }
-    output { display: block; margin-top: .7rem; font-size: .9rem; }
-    .reading { margin-bottom: 0; }
-  </style>
+  <meta name="description" content="December 2026 — June 2027">
+  <title>Roadmap · FPGA Field Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/app.js"></script>
 </head>
-<body>
-  <header>
-    <nav aria-label="Main"><a href="#roadmap">Roadmap</a><a href="#project">Project</a><a href="#reading">Reading</a></nav>
-  </header>
-  <main>
-    <section id="roadmap">
-      <h1>FPGA study plan</h1>
-      <ol class="steps">
-        <li><h3>C++</h3><p>Data structures and algorithms.</p><div class="links"><a href="https://leetcode.com/">LeetCode</a><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT 6.006</a></div></li>
-        <li><h3>Computer architecture</h3><p>CPUs, GPUs, caches, memory.</p><div class="links"><a href="https://www.youtube.com/watch?v=7I-JOd51ctA&amp;list=PL5Q2soXY2Zi8tTLVb-9CUHcfKXLWESjOD">ETH lectures</a><a href="#reading">Textbooks</a></div></li>
-        <li><h3>Digital design + SV</h3><p>Logic, registers, and RTL.</p><div class="links"><a href="https://hdlbits.01xz.net/wiki/Main_Page">HDLBits</a><a href="https://logi-code.com/challenge/sync-fifo/">Logicode</a><a href="https://pages.hmc.edu/harris/ddca/ddcarv.html">Harris &amp; Harris</a></div></li>
-        <li><h3>Trading pipeline</h3><p>Build the RTL and reduce latency.</p><div class="links"><a href="#project">Project steps</a></div></li>
-      </ol>
-    </section>
-    <section id="project">
-      <h2>Trading pipeline</h2>
-      <ol class="steps">
-        <li><h3>Write a C++ reference model</h3><p>Generate expected outputs before writing RTL.</p></li>
-        <li><h3>Replay market data</h3><p>Use real or simulated data. Parse the messages you need and update the book.</p></li>
-        <li><h3>Predict the price</h3><p>Research short-term factors such as weighted midprice, momentum, and book imbalance. Combine them into a price estimate.</p></li>
-        <li><h3>Encode an order</h3><p>Use a simple buy/sell rule and encode the simulated order.</p></li>
-        <li><h3>Build it in RTL and reduce latency</h3><p>Run it on the VCU118. Measure before and after, match the C++ outputs, and meet timing.</p></li>
-      </ol>
-      <details>
-        <summary>Latency calculator</summary>
-        <div class="calculator">
-          <label>Clock (MHz)<input id="clock" type="number" value="250" min="0.01" step="0.01"></label>
-          <label>Pipeline cycles<input id="cycles" type="number" value="6" min="1" step="1"></label>
-          <label>Wait cycles<input id="wait" type="number" value="0" min="0" step="1"></label>
-        </div>
-        <output id="latency" for="clock cycles wait" aria-live="polite"></output>
-      </details>
-    </section>
-    <section id="reading">
-      <h2>Reading</h2>
-      <ul class="reading">
-        <li>Harris &amp; Harris, <a href="https://pages.hmc.edu/harris/ddca/ddcarv.html">Digital Design and Computer Architecture</a></li>
-        <li>Hennessy &amp; Patterson, <cite>Computer Architecture: A Quantitative Approach</cite></li>
-        <li>Cormen, Leiserson, Rivest &amp; Stein, <cite>Introduction to Algorithms</cite></li>
-        <li><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/">MIT 6.046J</a></li>
-        <li>Arpaci-Dusseau &amp; Arpaci-Dusseau, <cite>Operating Systems: Three Easy Pieces</cite></li>
-      </ul>
-    </section>
-  </main>
-  <script>
-    const inputs = ["clock", "cycles", "wait"].map(id => document.getElementById(id));
-    const output = document.getElementById("latency");
-    function updateLatency() {
-      if (inputs.some(input => !input.value || !input.validity.valid)) {
-        output.value = "Enter a positive clock rate and whole cycle counts.";
-        return;
-      }
-      const [clock, cycles, wait] = inputs.map(input => input.valueAsNumber);
-      output.value = ((cycles + wait) * 1000 / clock).toLocaleString(undefined, { maximumFractionDigits: 3 }) + " ns";
-    }
-    inputs.forEach(input => input.addEventListener("input", updateLatency));
-    updateLatency();
-  </script>
+<body data-page="roadmap">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Main"><a href="index.html" aria-current="page">Roadmap</a><a href="project/index.html">Project</a><a href="reading/index.html">Reading</a></nav></header>
+  <main id="main"><section><h1>Roadmap</h1><p class="lede">December 2026 — June 2027</p><ol class="timeline" aria-label="Monthly milestones"><li><span class="month">Dec ’26</span><div class="bubble"><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="December" data-check="milestone-december">[ ]</button><div class="item"><a href="roadmap/december.html">Build the software foundation.</a></div></div></div></li><li><span class="month">Jan</span><div class="bubble"><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="January" data-check="milestone-january">[ ]</button><div class="item"><a href="roadmap/january.html">Freeze the reference. Shape the hardware.</a></div></div></div></li><li><span class="month">Feb</span><div class="bubble"><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="February" data-check="milestone-february">[ ]</button><div class="item"><a href="roadmap/february.html">Verify the parser and order book.</a></div></div></div></li><li><span class="month">Mar</span><div class="bubble"><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="March" data-check="milestone-march">[ ]</button><div class="item"><a href="roadmap/march.html">Close the simulated trading loop.</a></div></div></div></li><li><span class="month">Apr</span><div class="bubble"><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="April" data-check="milestone-april">[ ]</button><div class="item"><a href="roadmap/april.html">Run the board baseline.</a></div></div></div></li><li><span class="month">May</span><div class="bubble"><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="May" data-check="milestone-may">[ ]</button><div class="item"><a href="roadmap/may.html">Measure, optimize, release.</a></div></div></div></li><li><span class="month">Jun</span><div class="bubble"><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="June" data-check="milestone-june">[ ]</button><div class="item"><a href="roadmap/june.html">Rehearse and apply.</a></div></div></div></li></ol><div class="links"><a href="roadmap/budget.html">Time plan</a><a href="roadmap/weeks.html">Weekly plan</a></div></section></main>
+  <footer><a href="https://github.com/spenchh/hft-guide">Source</a></footer>
 </body>
 </html>

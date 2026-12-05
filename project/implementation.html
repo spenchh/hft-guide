@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Measure a correct routed design, then improve it.">
+  <title>FPGA and optimization · FPGA Field Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/app.js"></script>
+</head>
+<body data-page="project/implementation.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Main"><a href="../index.html">Roadmap</a><a href="index.html" aria-current="location">Project</a><a href="../reading/index.html">Reading</a></nav></header>
+  <main id="main"><section><p class="breadcrumb"><a href="index.html">Project</a></p><h1>FPGA and optimization</h1><p class="lede">Measure a correct routed design, then improve it.</p><h2>Board</h2><p>Prepare and implement in Vivado while physical access is unavailable. First verify clock/reset, a counter/ILA trace and the generated example. Reuse the MAC/PCS/PMA and its supported helpers.</p><h2>Integration</h2><p>Run the golden trace from BRAM/UART on the board, then use physical Ethernet if its April 11 gate passes. PG210 RX has no ready input: buffers and a declared overflow policy must adapt to that boundary.</p><h2>Evidence</h2><p>Keep simulation, post-route timing and physical board measurements separate. Record named latency endpoints, cycles, clock, throughput, drops, queue occupancy, setup/hold slack and resource use.</p><h2>Optimization</h2><p>Choose one measured bottleneck: lookup, best-price scan, arithmetic width, BRAM registration or pipeline placement. Re-run the same workload and compare the full tradeoff.</p><h2>Budget and timing</h2><p>March break integrates the routed baseline. April runs acceptance. May measures one optimization and finishes the release by May 23.</p><h2>Pass conditions</h2><ul class="checklist"><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="The complete bounded loop matches the golden trace." data-check="project-check-implementation-0">[ ]</button><div class="item">The complete bounded loop matches the golden trace.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="The routed design meets its meaningful setup and hold constraints." data-check="project-check-implementation-1">[ ]</button><div class="item">The routed design meets its meaningful setup and hold constraints.</div></div></li><li><div class="check-row"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="One before/after comparison preserves outputs and records cycles, ns, throughput and resources." data-check="project-check-implementation-2">[ ]</button><div class="item">One before/after comparison preserves outputs and records cycles, ns, throughput and resources.</div></div></li></ul><div class='links'><a href="../roadmap/weeks.html">Weekly allocations</a><a href="../reading/index.html">Reading</a><a href="latency.html">Latency calculator</a><a href="../reading/fpga.html">FPGA references</a></div></section></main>
+  <footer><a href="https://github.com/spenchh/hft-guide">Source</a></footer>
+</body>
+</html>
