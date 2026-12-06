@@ -11,6 +11,31 @@ def rel(path,target):
     return os.path.relpath(ROOT/target,(ROOT/path).parent).replace("\\","/")
 def a(path,target,label): return f'<a href="{esc(rel(path,target))}">{esc(label)}</a>'
 def ext(url,label): return f'<a href="{esc(url)}">{esc(label)}</a>'
+MATERIALS={
+    "learncpp":("https://www.learncpp.com/","LearnCpp"),
+    "primer":("https://www.informit.com/store/c-plus-plus-primer-9780321714114","C++ Primer · 5e"),
+    "ppp":("https://www.stroustrup.com/PPP3.html","Principles & Practice · 3e"),
+    "cppref":("https://en.cppreference.com/w/cpp/container","C++ reference"),
+    "leetcode":("https://leetcode.com/","LeetCode"),
+    "mit6006":("https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/","MIT 6.006"),
+    "clrs":("https://mitpress.mit.edu/9780262033848/introduction-to-algorithms/","CLRS · 3e"),
+    "eth":("https://www.youtube.com/watch?v=7I-JOd51ctA&list=PL5Q2soXY2Zi8tTLVb-9CUHcfKXLWESjOD","ETH lectures"),
+    "caqa":("https://shop.elsevier.com/books/computer-architecture/hennessy/978-0-443-15406-5","Quantitative Approach · 7e"),
+    "ostep":("https://pages.cs.wisc.edu/~remzi/OSTEP/","OSTEP"),
+    "hdlbits":("https://hdlbits.01xz.net/wiki/Main_Page","HDLBits"),
+    "logicode":("https://logi-code.com/challenge/sync-fifo/","Logicode"),
+    "ddca":("https://pages.hmc.edu/harris/ddca/ddcarv.html","Harris & Harris · RISC-V"),
+    "rtl":("https://sutherland-hdl.com/books","RTL Modeling with SystemVerilog"),
+    "gotchas":("https://link.springer.com/book/10.1007/978-0-387-71715-9","SV Gotchas"),
+    "sva":("https://link.springer.com/book/10.1007/978-3-319-30539-4","SVA + Functional Coverage · 2e"),
+    "itch":("https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf","ITCH 5.0"),
+    "mold":("https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/moldudp64.pdf","MoldUDP64"),
+    "obi":("https://arxiv.org/abs/1512.03492","OBI paper"),
+    "obi-example":("https://questdb.com/blog/order-book-imbalance-analysis/","OBI example"),
+    "cocotb":("https://docs.cocotb.org/en/stable/timing_model.html","cocotb"),
+    "verilator":("https://verilator.org/guide/latest/overview.html","Verilator")
+}
+def materials(*keys): return ''.join(ext(*MATERIALS[key]) for key in keys)
 def checkbox(key,label):
     return f'<button type="button" class="check" role="checkbox" aria-checked="false" aria-label="{esc(label)}" data-check="{esc(key)}">[ ]</button>'
 def row(path,key,target,label,description=""):
@@ -74,7 +99,7 @@ MONTHS=[
     "january",
     "Jan",
     "January",
-    "Golden model + RTL plan",
+    "Golden model · Jan 18",
     [
       5,
       6,
@@ -82,7 +107,7 @@ MONTHS=[
       8
     ],
     [
-      "Golden model · Jan 17",
+      "Golden model · Jan 18",
       "Trace occupancy + capacities",
       "Bounded model + streaming parser"
     ],
@@ -147,7 +172,7 @@ MONTHS=[
     "may",
     "May",
     "May",
-    "Latency + demo",
+    "End-to-end · May 25",
     [
       22,
       23,
@@ -157,10 +182,10 @@ MONTHS=[
     ],
     [
       "One measured optimization",
-      "Demo + report · May 23",
+      "End-to-end + on-board · May 25",
       "Resume + clean rebuild"
     ],
-    "Same workload for the comparison"
+    "35–45 ns wire-to-wire at 10G · stretch target"
   ],
   [
     "june",
@@ -181,10 +206,10 @@ MONTHS=[
 month_for_week={w["n"]:m for m in MONTHS for w in WEEKS if w["n"] in m[4] and m[0]!="june"}
 path="index.html"
 home='<ol class="steps">'
-home+='<li><h3>'+a(path,"reading/cpp.html","C++")+'</h3><p>Data structures and algorithms</p><div class="links">'+ext("https://leetcode.com/","LeetCode")+ext("https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/","MIT 6.006")+a(path,"reading/algorithms.html","DSA")+'</div></li>'
-home+='<li><h3>'+a(path,"reading/architecture.html","Computer architecture")+'</h3><p>CPUs, GPUs, caches, memory</p><div class="links">'+ext("https://www.youtube.com/watch?v=7I-JOd51ctA&list=PL5Q2soXY2Zi8tTLVb-9CUHcfKXLWESjOD","ETH lectures")+a(path,"reading/index.html","Textbooks")+'</div></li>'
-home+='<li><h3>'+a(path,"reading/digital-design.html","Digital design + SV")+'</h3><p>Logic, registers, and RTL</p><div class="links">'+ext("https://hdlbits.01xz.net/wiki/Main_Page","HDLBits")+ext("https://logi-code.com/challenge/sync-fifo/","Logicode")+ext("https://pages.hmc.edu/harris/ddca/ddcarv.html","Harris & Harris")+'</div></li>'
-home+='<li><h3>'+a(path,"project/index.html","Trading pipeline")+'</h3><p>Build the RTL and reduce latency</p><div class="links">'+a(path,"project/index.html","Project steps")+'</div></li>'
+home+='<li><h3>'+a(path,"reading/cpp.html","C++")+'</h3><p>Data structures and algorithms</p><div class="links">'+materials("learncpp","primer","ppp","cppref","leetcode","mit6006","clrs")+a(path,"reading/algorithms.html","DSA")+'</div></li>'
+home+='<li><h3>'+a(path,"reading/architecture.html","Computer architecture")+'</h3><p>CPUs, GPUs, caches, memory</p><div class="links">'+materials("eth","caqa","ostep")+a(path,"reading/index.html","Textbooks")+'</div></li>'
+home+='<li><h3>'+a(path,"reading/digital-design.html","Digital design + SV")+'</h3><p>Logic, registers, and RTL</p><div class="links">'+materials("hdlbits","logicode","ddca","rtl","gotchas","sva")+'</div></li>'
+home+='<li><h3>'+a(path,"project/index.html","Trading pipeline")+'</h3><p>Build the RTL and reduce latency</p><div class="links">'+a(path,"project/index.html","Project steps")+materials("itch","mold","obi","obi-example","cocotb","verilator")+a(path,"reading/fpga.html","FPGA guides")+'</div></li>'
 home+='</ol><div class="links more">'+a(path,"roadmap/index.html","Monthly roadmap")+a(path,"roadmap/weeks.html","Weekly plan")+'</div>'
 page(path,"FPGA study plan","roadmap","",home)
 path="roadmap/index.html"
@@ -218,7 +243,7 @@ body+='<div class="links">'+a(path,"roadmap/budget.html","Time plan")+"</div>"
 page(path,"Weekly plan","roadmap","December — June",body,("roadmap/index.html","Roadmap"))
 path="roadmap/budget.html"
 body=table(["Track","Hours"],[["Project",160],["Foundations",81],["Interviews + report",37],["Buffer",31],["Total",309]])
-body+="<p class='note'>Demo + report · May 23<br>Recruiting ready · Jun 5</p>"
+body+="<p class='note'>Golden model · Jan 18<br>End-to-end project · May 25<br>Recruiting ready · Jun 5</p>"
 body+="<h2>School week</h2>"+table(["Track","Hours"],[["Project + meeting",7],["Foundations",3],["Recruiting/report",1],["Buffer",1],["Total",12]])
 body+="<p>Early weeks: 6 project + 4 foundations<br>Break: 20–22 h<br>Midterm week: 8 h<br>Finals: 3 optional hours</p>"
 body+="<h2>Foundations</h2>"+table(["Track","Hours"],[["C++",18],["DSA",20],["DDCA / SV",22],["STA / CDC",9],["Networking / OS / architecture",12],["Total",81]])
@@ -245,7 +270,7 @@ PROJECTS=[
       ],
       [
         "Target",
-        "Jan 17 · one-command replay + occupancy numbers"
+        "Jan 18 · C++ golden model done · replay + occupancy numbers"
       ]
     ],
     [
@@ -397,7 +422,7 @@ PROJECTS=[
       ],
       [
         "Board",
-        "Golden trace from BRAM/UART · hardware access needed"
+        "Golden trace from BRAM/UART first · final May 25 run over 10G"
       ],
       [
         "Ethernet",
@@ -417,13 +442,19 @@ PROJECTS=[
       ],
       [
         "Target",
-        "May 23 · demo + report"
+        "May 25 · end-to-end C++ + RTL + on-board verification + latency optimization"
+      ],
+      [
+        "Latency",
+        "35–45 ns wire-to-wire at 10G · stretch target · pin the endpoints and measure on board"
       ]
     ],
     [
       "Core matches the golden trace",
       "Routed setup and hold pass",
-      "One measured change with identical outputs"
+      "One measured change with identical outputs",
+      "Physical 10G RX → book → decision → TX verified on board",
+      "Wire latency measured at the declared endpoints"
     ]
   ]
 ]
@@ -445,6 +476,8 @@ for slug,title,lede,parts,done in PROJECTS:
     page(path,title,"project",lede,body,("project/index.html","Project"))
 path="project/latency.html"
 body='''<div class="calculator"><label>Clock (MHz)<input id="clock" type="number" value="156.25" min="0.01" step="0.01"></label><label>Pipeline cycles<input id="cycles" type="number" value="6" min="1" step="1"></label><label>Wait cycles<input id="wait" type="number" value="0" min="0" step="1"></label></div><output id="latency" for="clock cycles wait" aria-live="polite"></output><p class="note">Cycles × clock period<br>Fabric calculation only · name the measured endpoints</p>'''
+body+="<h2>Wire target</h2><p>35–45 ns at 10G · stretch target</p><p>First bit of the trigger frame at RX → first bit of the order frame at TX · board connectors · include MAC, PCS, GT and any module delay inside that boundary</p>"
+body+="<h2>Shell budget</h2><p>PG210 v5.1 lists 54.4 ns RX + TX for its 32-bit 10G MAC/PCS configuration, before the transceiver and trading core</p><p>Hitting 35–45 ns needs a faster MAC/PCS path and cut-through processing · measure the shell first</p><div class='links'>"+ext("https://docs.amd.com/r/en-US/pg210-25g-ethernet/Latency","PG210 latency")+"</div>"
 page(path,"Latency calculator","project","Cycles, clock period and explicit wait time.",body,("project/implementation.html","FPGA and optimization"))
 
 READING=[
@@ -694,38 +727,42 @@ body='<ul class="checklist">'+''.join(row(path,"reading-"+slug,"reading/"+slug+"
 page(path,"Reading","reading","",body)
 for slug,title,lede,budget,parts,links,done in READING:
     path="reading/"+slug+".html"
+    extras={"cpp":["primer","ppp"],"algorithms":["clrs"],"digital-design":["rtl","gotchas","sva"]}
+    links=links+[MATERIALS[key] for key in extras.get(slug,[])]
     body="<p class='note'>"+esc(budget)+"</p>"+"".join("<h2>"+esc(h)+"</h2><p>"+esc(t)+"</p>" for h,t in parts)
+    if slug=="cpp":
+        body+="<h2>Pick one</h2><p>LearnCpp or Principles & Practice for the first pass · C++ Primer as a reference</p>"
     body+="<h2>Checks</h2>"+checks(done,"reading-check-"+slug)
     body+="<div class='links'>"+''.join(ext(url,label) for url,label in links)+a(path,"roadmap/weeks.html","Weekly plan")+"</div>"
     page(path,title,"reading",lede,body,("reading/index.html","Reading"))
 path="reading/architecture.html"
 body="<p class='note'>3 focused hours + class/project practice</p>"
-body+="<h2>CAQA</h2><p>Seventh edition · 1.9–1.10 performance · Appendix B caches · C.1–C.3 pipeline hazards</p>"
+body+="<h2>Computer Architecture: A Quantitative Approach</h2><p>Seventh edition · 1.9–1.10 performance · Appendix B caches · C.1–C.3 pipeline hazards</p>"
 body+="<h2>Topics</h2>"+checks(["Latency vs throughput","Pipelines + hazards","Caches + locality","Speedup limits"],"architecture")
-body+="<p class='note'>DDCA first · GPUs and deeper architecture after the baseline</p><div class='links'>"+ext("https://www.youtube.com/watch?v=7I-JOd51ctA&list=PL5Q2soXY2Zi8tTLVb-9CUHcfKXLWESjOD","ETH lectures")+a(path,"reading/digital-design.html","DDCA")+a(path,"reading/systems.html","OS + networking")+"</div>"
+body+="<p class='note'>DDCA first · GPUs and deeper architecture after the baseline</p><div class='links'>"+materials("caqa","eth","ostep")+a(path,"reading/digital-design.html","DDCA")+a(path,"reading/systems.html","OS + networking")+"</div>"
 page(path,"Computer architecture","reading","CPUs, GPUs, caches, memory",body,("reading/index.html","Reading"))
 path="reading/fpga.html"
 manuals=[
-("DS890","Architecture overview","Device family, VU9P resources and the difference between resource counts and implemented performance.",None),
-("DS923","Device characteristics","Actual speed grade and applicable device limits. Routed timing establishes the design's achieved result.",None),
+("DS890","Architecture overview","Device family, VU9P resources and the difference between resource counts and implemented performance.","https://docs.amd.com/v/u/en-US/ds890-ultrascale-overview"),
+("DS923","Device characteristics","Actual speed grade and applicable device limits. Routed timing establishes the design's achieved result.","https://docs.amd.com/r/en-US/ds923-virtex-ultrascale-plus"),
 ("ITCH 5.0","Market-data specification","Data types, directory/readiness, add and modify messages. Pin revision/fixtures; the supplied local copy is dated 03/06/2015.","https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf"),
-("PG065","Clocking Wizard","Only the selected clock, reset and lock interface when a derived fabric clock is needed.",None),
-("PG182","Transceiver Wizard","Generated reset and user-clocking helpers when the chosen shell needs them.",None),
+("PG065","Clocking Wizard","Only the selected clock, reset and lock interface when a derived fabric clock is needed.","https://docs.amd.com/r/en-US/pg065-clk-wiz"),
+("PG182","Transceiver Wizard","Generated reset and user-clocking helpers when the chosen shell needs them.","https://docs.amd.com/r/en-US/pg182-gtwizard-ultrascale"),
 ("PG210","10G/25G Ethernet","Licensing, RX/TX interface, final frame status, clock/reset and example design.","https://docs.amd.com/r/en-US/pg210-25g-ethernet"),
-("UG572","Clocking resources","Buffers, regions, MMCM/PLL and relationships used by the shell.",None),
+("UG572","Clocking resources","Buffers, regions, MMCM/PLL and relationships used by the shell.","https://docs.amd.com/r/en-US/ug572-ultrascale-clocking"),
 ("UG573","Memory resources","Synchronous reads, output registers, write modes, same-port versus cross-port collisions.","https://docs.amd.com/r/en-US/ug573-ultrascale-memory-resources"),
 ("UG574","Configurable logic blocks","LUTs, storage, muxes, carry logic and inference.","https://docs.amd.com/r/en-US/ug574-ultrascale-clb"),
-("UG578","GTY transceivers","Clock/reset/initialization and loopback only when resolving a real link issue.",None),
-("UG900","Logic simulation","Behavioral simulation, testbenches, waveforms and regression evidence.",None),
+("UG578","GTY transceivers","Clock/reset/initialization and loopback only when resolving a real link issue.","https://docs.amd.com/v/u/en-US/ug578-ultrascale-gty-transceivers"),
+("UG900","Logic simulation","Behavioral simulation, testbenches, waveforms and regression evidence.","https://docs.amd.com/r/en-US/ug900-vivado-logic-simulation"),
 ("UG901","Synthesis","RAM HDL coding, arithmetic/reset inference and actual mapped cells.","https://docs.amd.com/r/en-US/ug901-vivado-synthesis"),
 ("UG903","Constraints","Clocks, I/O delays, relationships, endpoint coverage and justified exceptions.","https://docs.amd.com/r/en-US/ug903-vivado-using-constraints"),
-("UG904","Implementation","Placement/routing, checkpoints and reproducible settings.",None),
+("UG904","Implementation","Placement/routing, checkpoints and reproducible settings.","https://docs.amd.com/r/en-US/ug904-vivado-implementation"),
 ("UG906","Analysis and timing closure","Timing reports, critical paths, clock interaction and CDC.","https://docs.amd.com/r/en-US/ug906-vivado-design-analysis"),
-("UG908","Programming and debugging","Hardware Manager, ILA and bitstream/debug identity.",None),
-("UG949","Design methodology","Initial design checks and root-cause timing closure.",None),
-("UG974","Primitive library","Look up RAMB36E2 and clock/reset primitives actually used.",None),
-("UG1224","VCU118 board guide","Actual part/revision, JTAG, QSFP lane and reference-clock connections.",None),
-("UG1085","Zynq reference manual","The file titled Xilinx Ultrascale +.pdf is a Zynq TRM. Its Arm processing-system material is outside this VCU118 baseline.",None)
+("UG908","Programming and debugging","Hardware Manager, ILA and bitstream/debug identity.","https://docs.amd.com/r/en-US/ug908-vivado-programming-debugging"),
+("UG949","Design methodology","Initial design checks and root-cause timing closure.","https://docs.amd.com/r/en-US/ug949-vivado-design-methodology"),
+("UG974","Primitive library","Look up RAMB36E2 and clock/reset primitives actually used.","https://docs.amd.com/r/en-US/ug974-vivado-ultrascale-libraries"),
+("UG1224","VCU118 board guide","Actual part/revision, JTAG, QSFP lane and reference-clock connections.","https://docs.amd.com/api/khub/documents/Uoc4S9pQd1uve6kiGiG2kA/content"),
+("UG1085","Zynq reference manual","The file titled Xilinx Ultrascale +.pdf is a Zynq TRM. Its Arm processing-system material is outside this VCU118 baseline.","https://docs.amd.com/r/en-US/ug1085-zynq-ultrascale-trm")
 ]
 body="<p>Read the section for the current task · match the installed Vivado/IP version</p>"
 body+=table(["Document","Read for this result"],[[(ext(url,ident) if url else esc(ident))+"<br>"+esc(label),esc(use)] for ident,label,use,url in manuals])

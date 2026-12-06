@@ -1,7 +1,8 @@
 {
   "prepared": "2026-12-05",
   "deadline": "2027-06-05",
-  "target_release": "2027-05-23",
+  "target_release": "2027-05-25",
+  "golden_model_deadline": "2027-01-18",
   "totals": {
     "p": 160,
     "f": 81,
@@ -105,7 +106,7 @@
       "title": "Golden model",
       "build": "Reference model + occupancy report",
       "learn": "Arithmetic, fixed point, memory",
-      "pass": "One-command replay by Jan 17",
+      "pass": "Golden model ready for Jan 18 · one-command replay",
       "note": "Confirm the next board session"
     },
     {
@@ -117,7 +118,7 @@
       "b": 1,
       "total": 12,
       "title": "RTL plan",
-      "build": "Fixed-capacity model + memory layout",
+      "build": "Jan 18 golden model release · fixed-capacity model + memory layout",
       "learn": "BRAM reads, collisions, inference",
       "pass": "Bounded model matches reference",
       "note": ""
@@ -357,7 +358,7 @@
       "title": "Demo + report",
       "build": "Clean rebuild + demo + results",
       "learn": "Hardware + C++ mock",
-      "pass": "Release ready by May 23",
+      "pass": "Clean run ready for the May 25 release",
       "note": "Stop expanding scope"
     },
     {
@@ -368,11 +369,11 @@
       "i": 4,
       "b": 1,
       "total": 10,
-      "title": "Recruiting",
-      "build": "README, resume, demo links",
+      "title": "End-to-end + recruiting",
+      "build": "May 25 end-to-end release · README, resume, demo links",
       "learn": "RTL/STA + C++ mock",
-      "pass": "Another person can build and run it",
-      "note": "Release fixes only"
+      "pass": "C++ + RTL + on-board verification + latency results by May 25",
+      "note": "35–45 ns wire-to-wire at 10G · target · save the measured result"
     },
     {
       "n": 26,
