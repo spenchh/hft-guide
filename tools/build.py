@@ -5,6 +5,7 @@ import json,html,os,re,hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
 CSS_VERSION=hashlib.sha256((ROOT/"assets/style.css").read_bytes()).hexdigest()[:12]
+ICON_VERSION=hashlib.sha256((ROOT/"assets/icon.svg").read_bytes()).hexdigest()[:12]
 PLAN=json.loads((ROOT/"data/plan.json").read_text(encoding="utf8"))
 WEEKS=PLAN["weeks"]
 def esc(s): return html.escape(str(s).rstrip().rstrip("."),quote=True)
@@ -61,6 +62,9 @@ def page(path,title,section,lede,body,parent=None):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{esc(lede)}">
   <title>{esc(title)} · FPGA Field Guide</title>
+  <link rel="icon" href="{esc(rel(path,'favicon.ico'))}?v={ICON_VERSION}" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/svg+xml" href="{esc(rel(path,'assets/icon.svg'))}?v={ICON_VERSION}" sizes="any">
+  <link rel="apple-touch-icon" href="{esc(rel(path,'assets/apple-touch-icon.png'))}?v={ICON_VERSION}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="{esc(rel(path,'assets/style.css'))}?v={CSS_VERSION}">
   <script defer src="{esc(rel(path,'assets/app.js'))}"></script>
