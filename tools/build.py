@@ -1,9 +1,10 @@
 """Generate the checked-in static pages. Standard library only."""
 from pathlib import Path
 from datetime import date,timedelta
-import json,html,os,re
+import json,html,os,re,hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
+CSS_VERSION=hashlib.sha256((ROOT/"assets/style.css").read_bytes()).hexdigest()[:12]
 PLAN=json.loads((ROOT/"data/plan.json").read_text(encoding="utf8"))
 WEEKS=PLAN["weeks"]
 def esc(s): return html.escape(str(s).rstrip().rstrip("."),quote=True)
@@ -61,7 +62,7 @@ def page(path,title,section,lede,body,parent=None):
   <meta name="description" content="{esc(lede)}">
   <title>{esc(title)} · FPGA Field Guide</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="{esc(rel(path,'assets/style.css'))}">
+  <link rel="stylesheet" href="{esc(rel(path,'assets/style.css'))}?v={CSS_VERSION}">
   <script defer src="{esc(rel(path,'assets/app.js'))}"></script>
 </head>
 <body data-page="{esc('roadmap' if path=='index.html' else path)}">
