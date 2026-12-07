@@ -208,8 +208,8 @@ path="index.html"
 home='<ol class="steps">'
 home+='<li><h3>'+a(path,"reading/cpp.html","C++")+'</h3><p>Data structures and algorithms</p><div class="links">'+materials("learncpp","primer","ppp","cppref","leetcode","mit6006","clrs")+a(path,"reading/algorithms.html","DSA")+'</div></li>'
 home+='<li><h3>'+a(path,"reading/architecture.html","Computer architecture")+'</h3><p>CPUs, GPUs, caches, memory</p><div class="links">'+materials("eth","caqa","ostep")+a(path,"reading/index.html","Textbooks")+'</div></li>'
-home+='<li><h3>'+a(path,"reading/digital-design.html","Digital design + SV")+'</h3><p>Logic, registers, and RTL</p><div class="links">'+materials("hdlbits","logicode","ddca","rtl","gotchas","sva")+'</div></li>'
-home+='<li><h3>'+a(path,"project/index.html","Trading pipeline")+'</h3><p>Build the RTL and reduce latency</p><div class="links">'+a(path,"project/index.html","Project steps")+materials("itch","mold","obi","obi-example","cocotb","verilator")+a(path,"reading/fpga.html","FPGA guides")+'</div></li>'
+home+='<li><h3>'+a(path,"reading/digital-design.html","Digital design + SV")+'</h3><p>Logic, registers, and RTL</p><div class="links">'+materials("hdlbits","logicode","ddca","rtl","gotchas","sva")+a(path,"reading/fpga.html","FPGA Resources")+'</div></li>'
+home+='<li><h3>'+a(path,"project/index.html","Trading pipeline")+'</h3><p>Build the RTL and reduce latency</p><div class="links">'+a(path,"project/index.html","Project steps")+materials("itch","mold","obi","obi-example","cocotb","verilator")+'</div></li>'
 home+='</ol><div class="links more">'+a(path,"roadmap/index.html","Monthly roadmap")+a(path,"roadmap/weeks.html","Weekly plan")+'</div>'
 page(path,"FPGA study plan","roadmap","",home)
 path="roadmap/index.html"
@@ -722,7 +722,7 @@ READING=[
   ]
 ]
 path="reading/index.html"
-items=[("cpp","C++"),("algorithms","Data structures and algorithms"),("digital-design","Digital design + SystemVerilog"),("fpga","FPGA resources"),("timing","Timing + CDC"),("architecture","Computer architecture"),("systems","OS + networking")]
+items=[("cpp","C++"),("algorithms","Data structures and algorithms"),("digital-design","Digital design + SystemVerilog"),("fpga","FPGA Resources"),("timing","Timing + CDC"),("architecture","Computer architecture"),("systems","OS + networking")]
 body='<ul class="checklist">'+''.join(row(path,"reading-"+slug,"reading/"+slug+".html",title) for slug,title in items)+'</ul>'
 page(path,"Reading","reading","",body)
 for slug,title,lede,budget,parts,links,done in READING:
@@ -768,5 +768,5 @@ body="<p>Read the section for the current task · match the installed Vivado/IP 
 body+=table(["Document","Read for this result"],[[(ext(url,ident) if url else esc(ident))+"<br>"+esc(label),esc(use)] for ident,label,use,url in manuals])
 body+="<h2>Use the hardware reports</h2>"+checks(["Estimate LUT/FF/RAM/cycles before synthesis, then compare.","Explain the chosen RAM read latency and collision behavior.","Keep source, clocks, constraints and report identity together."],"fpga-reference")
 body+="<div class='links'>"+ext("https://docs.amd.com/","AMD documentation")+a(path,"project/implementation.html","FPGA implementation")+a(path,"reading/timing.html","Timing + CDC")+"</div>"
-page(path,"FPGA resources","reading","Read the section that resolves the current task.",body,("reading/index.html","Reading"))
+page(path,"FPGA Resources","reading","Read the section that resolves the current task.",body,("reading/index.html","Reading"))
 print(f"Generated {len(list(ROOT.rglob('*.html')))} HTML pages.")
