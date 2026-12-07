@@ -208,7 +208,7 @@ path="index.html"
 home='<ol class="steps">'
 home+='<li>'+checkbox("study-cpp","C++")+'<h3>'+a(path,"reading/cpp.html","C++")+'</h3><p>Data structures and algorithms</p><div class="links">'+materials("learncpp","primer","ppp","cppref","leetcode","mit6006","clrs")+a(path,"reading/algorithms.html","DSA")+'</div></li>'
 home+='<li>'+checkbox("study-architecture","Computer architecture")+'<h3>'+a(path,"reading/architecture.html","Computer architecture")+'</h3><p>CPUs, GPUs, caches, memory</p><div class="links">'+materials("eth","caqa","ostep")+a(path,"reading/index.html","Textbooks")+'</div></li>'
-home+='<li>'+checkbox("study-digital-design","Digital design + SV")+'<h3>'+a(path,"reading/digital-design.html","Digital design + SV")+'</h3><p>Logic, registers, and RTL</p><div class="links">'+materials("hdlbits","logicode","ddca","rtl","gotchas","sva")+a(path,"reading/fpga.html","FPGA Resources")+'</div></li>'
+home+='<li>'+checkbox("study-digital-design","Digital design + SV")+'<h3>'+a(path,"reading/digital-design.html","Digital design + SV")+'</h3><p>Logic, registers, and RTL</p><div class="links">'+materials("hdlbits","logicode","ddca")+a(path,"reading/fpga.html","FPGA Resources")+materials("rtl","gotchas","sva")+'</div></li>'
 home+='<li>'+checkbox("study-trading-pipeline","Trading pipeline")+'<h3>'+a(path,"project/index.html","Trading pipeline")+'</h3><p>Build the RTL and reduce latency</p><div class="links">'+a(path,"project/index.html","Project steps")+materials("itch","mold","obi","obi-example","cocotb","verilator")+'</div></li>'
 home+='</ol><div class="links more">'+a(path,"roadmap/index.html","Monthly roadmap")+a(path,"roadmap/weeks.html","Weekly plan")+'</div>'
 page(path,"FPGA study plan","roadmap","",home)
