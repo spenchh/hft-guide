@@ -743,26 +743,56 @@ for slug,title,lede,budget,parts,links,done in READING:
 
 path="reading/cpp-roadmap.html"
 cpp_plan=json.loads((ROOT/"data/cpp-roadmap.json").read_text(encoding="utf8"))
-def problem_links(problems):
-    return ' · '.join(ext("https://leetcode.com/problems/"+slug+"/",label) for label,slug in problems)
+def cpp_tasks(prefix,items):
+    if not items: return ''
+    return '<ul class="resource-list">'+''.join('<li class="check-row">'+checkbox(prefix+'-'+key,label)+'<div class="item">'+content+'</div></li>' for key,label,content in items)+'</ul>'
+def cpp_plain_tasks(prefix,items):
+    return cpp_tasks(prefix,[(str(i),label[:1].upper()+label[1:],esc(label[:1].upper()+label[1:])) for i,label in enumerate(items)])
 body="<p class='note'>Jan 18 · checked C++ golden model + a first pass through the DSA it uses</p>"
 body+="<div class='links'>"+materials("learncpp","clrs","primer","mit6006")+"</div>"
 body+="<p>LearnCpp for the language · CLRS third edition for DSA · Primer fifth edition as a reference · LeetCode for practice</p>"
-body+="<h2>Daily template</h2>"+table(["Weeks","C++","DSA + LeetCode","Project"],[["1–2","75 min","45 min","60 min"],["3–6","45 min","45 min","90 min"]])
-body+="<p>Six days of new work · seventh day for review + unfinished tasks · project work counts as C++ practice · MIT lectures replace reading when needed</p>"
+body+="<p class='small'>CLRS + Primer section numbers refer to your copies · checkmarks save in this browser</p>"
+body+="<h2>[ MIT · optional ]</h2><ul class='plain'><li>Try CLRS + an exercise first</li><li>If you cannot trace it or explain why it works, use the matching lecture, then retry</li><li>Choose the video or notes · it replaces that day’s DSA reading</li><li>Keep implementation, exercises and LeetCode time</li></ul>"
+body+="<h2>[ Daily template ]</h2>"+table(["Weeks","C++","DSA + LeetCode","Project"],[["1–2","75 min","45 min","60 min"],["3–6","45 min","45 min","90 min"]])
+body+="<ul class='plain'><li>Six days of new work · seventh day for review + unfinished tasks</li><li>Project work counts as C++ practice</li></ul>"
 body+="<p class='note'>Three hours/day = 18 h before review · use this template during breaks<br>School weeks stay inside the main 10–12 h budget across all tracks · these hours are not extra</p>"
 body+="<div class='links'>"+a(path,"roadmap/budget.html","Time plan")+''.join(a(path,"reading/cpp-roadmap.html#week-"+str(w["n"]),"Week "+str(w["n"])) for w in cpp_plan["weeks"])+"</div>"
 for w in cpp_plan["weeks"]:
-    body+=f'<h2 id="week-{w["n"]}">Week {w["n"]} · {esc(w["title"])}</h2><p class="small">{esc(w["dates"])}</p><dl>'
-    for label,key in [("C++","cpp"),("CLRS · 3e","clrs"),("Practice","practice"),("Build","build"),("Pass by Sunday","pass")]:
-        body+="<dt>"+esc(label)+"</dt><dd>"+esc(w[key])+"</dd>"
-    body+="</dl>"
-    if w["problems"]: body+="<div class='links'>"+problem_links(w["problems"])+"</div>"
-body+="<h2>Jan 18 · release</h2><p>Run the final regression · tag the golden-model release · save the source revision, occupancy results and instructions</p>"
-body+="<h2>After Jan 18</h2><p>Broader interview DSA alongside RTL · one introductory pass + practice each week · carry difficult topics forward</p>"
-body+=table(["Week","CLRS · 3e","Focus + result"],[[esc(w["dates"]),esc(w["clrs"]),esc(w["focus"])+"<br>"+esc(w["result"])+( "<br>"+problem_links(w["problems"]) if w["problems"] else "")] for w in cpp_plan["after"]])
-body+="<h2>Know it when</h2><p>Trace it · implement the basic operations · explain the costs · handle a changed problem without copying an example</p>"
-body+="<h2>If the week slips</h2><p>Use the review day · reduce new LeetCode problems · defer the custom heap · protect independent correctness checks + the reproducible release</p>"
+    prefix=f'cpp-w{w["n"]}'
+    body+=f'<div class="cpp-week"><h2 id="week-{w["n"]}">[ Week {w["n"]} · {esc(w["title"])} ]</h2><p class="small">{esc(w["dates"])}</p>'
+    body+='<h3>[ LearnCpp ]</h3>'+cpp_tasks(prefix+'-learncpp',[(item['section'],item['section']+' · '+item['label'],ext(item['url'],item['section']+' · '+item['label'])) for item in w['learncpp']])
+    if w['primer']:
+        body+='<h3>[ C++ Primer · 5e ]</h3>'+cpp_plain_tasks(prefix+'-primer',['§'+section+' · '+label for section,label in w['primer']])
+    body+='<h3>[ MIT 6.006 · optional ]</h3>'
+    if w['mit']:
+        body+=cpp_tasks(prefix+'-mit',[(str(item['n']),'Lecture '+str(item['n'])+' · '+item['label'],ext(item['video'],'Lecture '+str(item['n'])+' · '+item['label'])+' · '+ext(item['notes'],'Notes')) for item in w['mit']])
+    else:
+        body+=cpp_tasks(prefix+'-mit',[('review','Revisit a weak topic',ext('https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/video_galleries/lecture-videos/','Revisit a weak topic')+' · '+ext('https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/','Notes'))])
+    body+='<h3>[ CLRS · 3e ]</h3>'+cpp_plain_tasks(prefix+'-clrs',w['clrs'].split(' · '))
+    if w['n']==4: body+='<p class="small">Full custom red-black deletion can wait</p>'
+    body+='<h3>[ LeetCode ]</h3>'+cpp_tasks(prefix+'-leetcode',[(slug,label,ext('https://leetcode.com/problems/'+slug+'/',label)) for label,slug in w['problems']])
+    practice=w['practice'].split(' · ')
+    practice=[item for item in practice if not item.endswith('can wait')]
+    if w['n']==5:
+        body+=cpp_plain_tasks(prefix+'-leetcode-review',[practice.pop()])
+    if w['n']==6:
+        body+=cpp_plain_tasks(prefix+'-leetcode-review',practice[:2])
+        practice=practice[2:]
+    body+='<h3>[ Goal for the week ]</h3>'
+    body+=cpp_plain_tasks(prefix+'-practice',practice)
+    body+=cpp_plain_tasks(prefix+'-build',w['build'].split(' · '))
+    body+=cpp_plain_tasks(prefix+'-pass',['Done when · '+item for item in w['pass'].split(' · ')])+'</div>'
+body+="<h2>[ Jan 18 · release ]</h2>"+cpp_plain_tasks('cpp-release',['Run the final regression','Tag the golden-model release','Save the source revision, occupancy results and instructions'])
+body+="<h2>[ After Jan 18 ]</h2><p>Broader interview DSA alongside RTL · one introductory pass + practice each week · carry difficult topics forward</p>"
+for i,w in enumerate(cpp_plan['after']):
+    prefix=f'cpp-after-{i}'
+    body+='<div class="cpp-week"><h2>[ '+esc(w['dates'])+' · '+esc(w['focus'])+' ]</h2>'
+    body+='<h3>[ CLRS · 3e ]</h3>'+cpp_plain_tasks(prefix+'-clrs',w['clrs'].split(' · '))
+    if w['problems']:
+        body+='<h3>[ LeetCode ]</h3>'+cpp_tasks(prefix+'-leetcode',[(slug,label,ext('https://leetcode.com/problems/'+slug+'/',label)) for label,slug in w['problems']])
+    body+='<h3>[ Goal for the week ]</h3>'+cpp_plain_tasks(prefix+'-goal',w['result'].split(' · '))+'</div>'
+body+="<h2>[ Know it when ]</h2>"+cpp_plain_tasks('cpp-know',['Trace it','Implement the basic operations','Explain the costs','Handle a changed problem without copying an example'])
+body+="<h2>[ If the week slips ]</h2><ul class='plain'><li>Use the review day</li><li>Reduce new LeetCode problems</li><li>Defer the custom heap</li><li>Protect independent correctness checks + the reproducible release</li></ul>"
 body+="<div class='links'>"+a(path,"project/golden-model.html","Golden model")+a(path,"reading/algorithms.html","DSA")+a(path,"roadmap/weeks.html","Weekly plan")+"</div>"
 page(path,"C++ roadmap","reading","Dec 7, 2026 — Jan 18, 2027",body,("reading/cpp.html","C++"))
 

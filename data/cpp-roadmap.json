@@ -4,77 +4,624 @@
       "n": 1,
       "dates": "Dec 7–13",
       "title": "Small programs",
-      "cpp": "LearnCpp 2.1–2.5 functions + scope · 2.8, 2.11–2.12 files + headers · 4.4–4.6 integers · 8.2, 8.5–8.6, 8.8, 8.10 control flow · 13.7–13.10 structs · 16.1–16.2 vectors",
       "clrs": "§2.1 insertion sort · §2.2 analysis · §3.1 asymptotic notation",
       "practice": "Trace and implement insertion sort · compare constant, logarithmic, linear and quadratic work · state a loop invariant",
-      "problems": [["1480 · Running Sum of 1d Array", "running-sum-of-1d-array"], ["485 · Max Consecutive Ones", "max-consecutive-ones"], ["121 · Best Time to Buy and Sell Stock", "best-time-to-buy-and-sell-stock"]],
+      "problems": [
+        [
+          "1480 · Running Sum of 1d Array",
+          "running-sum-of-1d-array"
+        ],
+        [
+          "485 · Max Consecutive Ones",
+          "max-consecutive-ones"
+        ],
+        [
+          "121 · Best Time to Buy and Sell Stock",
+          "best-time-to-buy-and-sell-stock"
+        ]
+      ],
       "build": "Event + order structs · process handwritten adds · print the orders · separate declarations and implementations",
-      "pass": "From an empty file, process a vector of records, return a result and handle empty input · explain time and space costs"
+      "pass": "From an empty file, process a vector of records, return a result and handle empty input · explain time and space costs",
+      "learncpp": [
+        {
+          "section": "2.1",
+          "label": "Functions",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-functions/"
+        },
+        {
+          "section": "2.2",
+          "label": "Return values",
+          "url": "https://www.learncpp.com/cpp-tutorial/function-return-values-value-returning-functions/"
+        },
+        {
+          "section": "2.3",
+          "label": "Void functions",
+          "url": "https://www.learncpp.com/cpp-tutorial/void-functions-non-value-returning-functions/"
+        },
+        {
+          "section": "2.4",
+          "label": "Function arguments",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-function-parameters-and-arguments/"
+        },
+        {
+          "section": "2.5",
+          "label": "Local scope",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-local-scope/"
+        },
+        {
+          "section": "2.8",
+          "label": "Multiple source files",
+          "url": "https://www.learncpp.com/cpp-tutorial/programs-with-multiple-code-files/"
+        },
+        {
+          "section": "2.11",
+          "label": "Headers",
+          "url": "https://www.learncpp.com/cpp-tutorial/header-files/"
+        },
+        {
+          "section": "2.12",
+          "label": "Header guards",
+          "url": "https://www.learncpp.com/cpp-tutorial/header-guards/"
+        },
+        {
+          "section": "4.4",
+          "label": "Signed integers",
+          "url": "https://www.learncpp.com/cpp-tutorial/signed-integers/"
+        },
+        {
+          "section": "4.5",
+          "label": "Unsigned integers",
+          "url": "https://www.learncpp.com/cpp-tutorial/unsigned-integers-and-why-to-avoid-them/"
+        },
+        {
+          "section": "4.6",
+          "label": "Fixed-width types",
+          "url": "https://www.learncpp.com/cpp-tutorial/fixed-width-integers-and-size-t/"
+        },
+        {
+          "section": "8.2",
+          "label": "Conditional blocks",
+          "url": "https://www.learncpp.com/cpp-tutorial/if-statements-and-blocks/"
+        },
+        {
+          "section": "8.5",
+          "label": "Switch basics",
+          "url": "https://www.learncpp.com/cpp-tutorial/switch-statement-basics/"
+        },
+        {
+          "section": "8.6",
+          "label": "Switch scope",
+          "url": "https://www.learncpp.com/cpp-tutorial/switch-fallthrough-and-scoping/"
+        },
+        {
+          "section": "8.8",
+          "label": "While loops",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-loops-and-while-statements/"
+        },
+        {
+          "section": "8.10",
+          "label": "For loops",
+          "url": "https://www.learncpp.com/cpp-tutorial/for-statements/"
+        },
+        {
+          "section": "13.7",
+          "label": "Struct basics",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-structs-members-and-member-selection/"
+        },
+        {
+          "section": "13.8",
+          "label": "Struct initialization",
+          "url": "https://www.learncpp.com/cpp-tutorial/struct-aggregate-initialization/"
+        },
+        {
+          "section": "13.9",
+          "label": "Member defaults",
+          "url": "https://www.learncpp.com/cpp-tutorial/default-member-initialization/"
+        },
+        {
+          "section": "13.10",
+          "label": "Passing structs",
+          "url": "https://www.learncpp.com/cpp-tutorial/passing-and-returning-structs/"
+        },
+        {
+          "section": "16.1",
+          "label": "Containers",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-containers-and-arrays/"
+        },
+        {
+          "section": "16.2",
+          "label": "Vector basics",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-stdvector-and-list-constructors/"
+        }
+      ],
+      "primer": [],
+      "mit": [
+        {
+          "n": 1,
+          "label": "Algorithms + computation",
+          "video": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-1-algorithms-and-computation/",
+          "notes": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/"
+        },
+        {
+          "n": 2,
+          "label": "Data structures + dynamic arrays",
+          "video": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-2-data-structures-and-dynamic-arrays/",
+          "notes": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec2/"
+        }
+      ]
     },
     {
       "n": 2,
       "dates": "Dec 14–20",
       "title": "Lookup + book updates",
-      "cpp": "LearnCpp 12.3–12.9 references, pointers, null + const · 13.6 scoped enums · 16.3–16.4, 16.6, 16.8 vector access + traversal · Primer §11.1, §11.3–11.4 associative + unordered containers",
       "clrs": "§10.1 stacks + queues · §11.1 direct addressing · §11.2 hashing",
       "practice": "Trace stacks + queues · compare linear search, direct indexing and hashing · explain collisions and expected vs worst-case lookup · choose value, reference or const reference",
-      "problems": [["217 · Contains Duplicate", "contains-duplicate"], ["242 · Valid Anagram", "valid-anagram"], ["1 · Two Sum", "two-sum"]],
+      "problems": [
+        [
+          "217 · Contains Duplicate",
+          "contains-duplicate"
+        ],
+        [
+          "242 · Valid Anagram",
+          "valid-anagram"
+        ],
+        [
+          "1 · Two Sum",
+          "two-sum"
+        ]
+      ],
       "build": "Add, Execute, Cancel, Delete · remaining order quantity + price-level totals · rules for duplicate IDs, unknown IDs and excessive reductions · 20-event manual ledger",
-      "pass": "Every event matches the ledger · explain each container choice and state-changing function · rewrite Two Sum without the old solution"
+      "pass": "Every event matches the ledger · explain each container choice and state-changing function · rewrite Two Sum without the old solution",
+      "learncpp": [
+        {
+          "section": "12.3",
+          "label": "Lvalue references",
+          "url": "https://www.learncpp.com/cpp-tutorial/lvalue-references/"
+        },
+        {
+          "section": "12.4",
+          "label": "Const references",
+          "url": "https://www.learncpp.com/cpp-tutorial/lvalue-references-to-const/"
+        },
+        {
+          "section": "12.5",
+          "label": "Reference parameters",
+          "url": "https://www.learncpp.com/cpp-tutorial/pass-by-lvalue-reference/"
+        },
+        {
+          "section": "12.6",
+          "label": "Const-reference parameters",
+          "url": "https://www.learncpp.com/cpp-tutorial/pass-by-const-lvalue-reference/"
+        },
+        {
+          "section": "12.7",
+          "label": "Pointer basics",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/"
+        },
+        {
+          "section": "12.8",
+          "label": "Null pointers",
+          "url": "https://www.learncpp.com/cpp-tutorial/null-pointers/"
+        },
+        {
+          "section": "12.9",
+          "label": "Const pointers",
+          "url": "https://www.learncpp.com/cpp-tutorial/pointers-and-const/"
+        },
+        {
+          "section": "13.6",
+          "label": "Scoped enums",
+          "url": "https://www.learncpp.com/cpp-tutorial/scoped-enumerations-enum-classes/"
+        },
+        {
+          "section": "16.3",
+          "label": "Vector indexing",
+          "url": "https://www.learncpp.com/cpp-tutorial/stdvector-and-the-unsigned-length-and-subscript-problem/"
+        },
+        {
+          "section": "16.4",
+          "label": "Vector parameters",
+          "url": "https://www.learncpp.com/cpp-tutorial/passing-stdvector/"
+        },
+        {
+          "section": "16.6",
+          "label": "Vector traversal",
+          "url": "https://www.learncpp.com/cpp-tutorial/arrays-and-loops/"
+        },
+        {
+          "section": "16.8",
+          "label": "Range-based loops",
+          "url": "https://www.learncpp.com/cpp-tutorial/range-based-for-loops-for-each/"
+        }
+      ],
+      "primer": [
+        [
+          "11.1",
+          "Associative-container examples"
+        ],
+        [
+          "11.3",
+          "Container operations"
+        ],
+        [
+          "11.4",
+          "Unordered containers"
+        ]
+      ],
+      "mit": [
+        {
+          "n": 4,
+          "label": "Hashing",
+          "video": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-4-hashing/",
+          "notes": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec4/"
+        }
+      ]
     },
     {
       "n": 3,
       "dates": "Dec 21–27",
       "title": "Binary parsing + independent checks",
-      "cpp": "LearnCpp O.2–O.3 bits + masks · 10.1–10.6 conversions + casts · 16.10 vector size + capacity · 18.2–18.3 iterators + algorithms · Primer §8.2 file I/O",
       "clrs": "§2.3 divide-and-conquer + merge sort · §17.4 dynamic tables",
       "practice": "Implement binary search with clear boundary rules · trace merge sort and its memory cost · explain amortized vector append and iterator/reference invalidation",
-      "problems": [["704 · Binary Search", "binary-search"], ["35 · Search Insert Position", "search-insert-position"], ["88 · Merge Sorted Array", "merge-sorted-array"]],
+      "problems": [
+        [
+          "704 · Binary Search",
+          "binary-search"
+        ],
+        [
+          "35 · Search Insert Position",
+          "search-insert-position"
+        ],
+        [
+          "88 · Merge Sorted Array",
+          "merge-sorted-array"
+        ]
+      ],
       "build": "Read framed input · decode the initial ITCH events with byte-order + length checks · separate parsing from book updates · write a slow vector ledger and compare after every accepted event",
-      "pass": "Known bytes decode exactly · truncated input fails predictably · both books agree on the same event trace"
+      "pass": "Known bytes decode exactly · truncated input fails predictably · both books agree on the same event trace",
+      "learncpp": [
+        {
+          "section": "O.2",
+          "label": "Bitwise operations",
+          "url": "https://www.learncpp.com/cpp-tutorial/bitwise-operators/"
+        },
+        {
+          "section": "O.3",
+          "label": "Bit masks",
+          "url": "https://www.learncpp.com/cpp-tutorial/bit-manipulation-with-bitwise-operators-and-bit-masks/"
+        },
+        {
+          "section": "10.1",
+          "label": "Implicit conversions",
+          "url": "https://www.learncpp.com/cpp-tutorial/implicit-type-conversion/"
+        },
+        {
+          "section": "10.2",
+          "label": "Numeric promotions",
+          "url": "https://www.learncpp.com/cpp-tutorial/floating-point-and-integral-promotion/"
+        },
+        {
+          "section": "10.3",
+          "label": "Numeric conversions",
+          "url": "https://www.learncpp.com/cpp-tutorial/numeric-conversions/"
+        },
+        {
+          "section": "10.4",
+          "label": "Narrowing",
+          "url": "https://www.learncpp.com/cpp-tutorial/narrowing-conversions-list-initialization-and-constexpr-initializers/"
+        },
+        {
+          "section": "10.5",
+          "label": "Arithmetic conversions",
+          "url": "https://www.learncpp.com/cpp-tutorial/arithmetic-conversions/"
+        },
+        {
+          "section": "10.6",
+          "label": "Explicit casts",
+          "url": "https://www.learncpp.com/cpp-tutorial/explicit-type-conversion-casting-and-static-cast/"
+        },
+        {
+          "section": "16.10",
+          "label": "Vector capacity",
+          "url": "https://www.learncpp.com/cpp-tutorial/stdvector-resizing-and-capacity/"
+        },
+        {
+          "section": "18.2",
+          "label": "Iterators",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-iterators/"
+        },
+        {
+          "section": "18.3",
+          "label": "Standard algorithms",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-standard-library-algorithms/"
+        }
+      ],
+      "primer": [
+        [
+          "8.2",
+          "File I/O"
+        ]
+      ],
+      "mit": [
+        {
+          "n": 3,
+          "label": "Sets + sorting",
+          "video": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-3-sets-and-sorting/",
+          "notes": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec3/"
+        }
+      ]
     },
     {
       "n": 4,
       "dates": "Dec 28–Jan 3",
       "title": "Trees + software trading loop",
-      "cpp": "LearnCpp 14.2–14.5 classes, members, const + access · 14.9–14.11 constructors + initialization · review 12.12 before returning references",
       "clrs": "§12.1–12.3 BSTs, queries, insertion + deletion · §13.1–13.2 red-black properties + rotations",
       "practice": "Trace BST operations and rotations · relate cost to height · write a recursive traversal · compare sorted prices with an unsorted scan · full custom red-black deletion can wait",
-      "problems": [["104 · Maximum Depth of Binary Tree", "maximum-depth-of-binary-tree"], ["94 · Binary Tree Inorder Traversal", "binary-tree-inorder-traversal"], ["100 · Same Tree", "same-tree"]],
+      "problems": [
+        [
+          "104 · Maximum Depth of Binary Tree",
+          "maximum-depth-of-binary-tree"
+        ],
+        [
+          "94 · Binary Tree Inorder Traversal",
+          "binary-tree-inorder-traversal"
+        ],
+        [
+          "100 · Same Tree",
+          "same-tree"
+        ]
+      ],
       "build": "Remove the best price and find the next · best-level OBI with threshold, missing-side + zero-depth rules · deterministic buy/sell/hold · NEW → ACK → partial FILL → CANCEL → CANCELED simulator · position + remaining own-order quantity",
-      "pass": "A handwritten trace covers the complete software loop · explain every state transition"
+      "pass": "A handwritten trace covers the complete software loop · explain every state transition",
+      "learncpp": [
+        {
+          "section": "14.2",
+          "label": "Defining classes",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-classes/"
+        },
+        {
+          "section": "14.3",
+          "label": "Member functions",
+          "url": "https://www.learncpp.com/cpp-tutorial/member-functions/"
+        },
+        {
+          "section": "14.4",
+          "label": "Const members",
+          "url": "https://www.learncpp.com/cpp-tutorial/const-class-objects-and-const-member-functions/"
+        },
+        {
+          "section": "14.5",
+          "label": "Access control",
+          "url": "https://www.learncpp.com/cpp-tutorial/public-and-private-members-and-access-specifiers/"
+        },
+        {
+          "section": "14.9",
+          "label": "Constructors",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-constructors/"
+        },
+        {
+          "section": "14.10",
+          "label": "Initialization lists",
+          "url": "https://www.learncpp.com/cpp-tutorial/constructor-member-initializer-lists/"
+        },
+        {
+          "section": "14.11",
+          "label": "Default constructors",
+          "url": "https://www.learncpp.com/cpp-tutorial/default-constructors-and-default-arguments/"
+        },
+        {
+          "section": "12.12",
+          "label": "Returning references",
+          "url": "https://www.learncpp.com/cpp-tutorial/return-by-reference-and-return-by-address/"
+        }
+      ],
+      "primer": [],
+      "mit": [
+        {
+          "n": 6,
+          "label": "Binary trees",
+          "video": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-6-binary-trees-part-1/",
+          "notes": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec6/"
+        },
+        {
+          "n": 7,
+          "label": "AVL balancing",
+          "video": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-7-binary-trees-part-2-avl/",
+          "notes": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec7/"
+        }
+      ]
     },
     {
       "n": 5,
       "dates": "Jan 4–10",
       "title": "Heaps + historical replay",
-      "cpp": "LearnCpp 14.14 copying · 15.4 destructors · 22.1, 22.5 ownership + unique_ptr · Primer §9.6 container adaptors · keep ordinary values and containers where they fit",
       "clrs": "§6.1–6.3 heaps + construction · §6.5 priority queues",
       "practice": "Implement heap insertion + removal with a vector · explain arbitrary-item removal · compare heap, tree, hash and vector operations · re-solve the weakest earlier problem",
-      "problems": [["703 · Kth Largest Element in a Stream", "kth-largest-element-in-a-stream"], ["1046 · Last Stone Weight", "last-stone-weight"]],
+      "problems": [
+        [
+          "703 · Kth Largest Element in a Stream",
+          "kth-largest-element-in-a-stream"
+        ],
+        [
+          "1046 · Last Stone Weight",
+          "last-stone-weight"
+        ]
+      ],
       "build": "Support A/F/E/C/X/D/U · replay a small historical sample from known state · test replacements, partial executions, best-level removal + fills while cancel is pending · define unsupported-event, gap, duplicate + reset rules · record peak live orders and price levels",
-      "pass": "Replay is explainable and agrees with independent checks · unsupported behavior has an explicit result · keep the sample small enough to debug"
+      "pass": "Replay is explainable and agrees with independent checks · unsupported behavior has an explicit result · keep the sample small enough to debug",
+      "learncpp": [
+        {
+          "section": "14.14",
+          "label": "Copying",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-the-copy-constructor/"
+        },
+        {
+          "section": "15.4",
+          "label": "Destructors",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-destructors/"
+        },
+        {
+          "section": "22.1",
+          "label": "Ownership basics",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-smart-pointers-move-semantics/"
+        },
+        {
+          "section": "22.5",
+          "label": "Unique ownership",
+          "url": "https://www.learncpp.com/cpp-tutorial/stdunique_ptr/"
+        }
+      ],
+      "primer": [
+        [
+          "9.6",
+          "Container adaptors"
+        ]
+      ],
+      "mit": [
+        {
+          "n": 8,
+          "label": "Binary heaps",
+          "video": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-8-binary-heaps/",
+          "notes": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec8/"
+        }
+      ]
     },
     {
       "n": 6,
       "dates": "Jan 11–17",
       "title": "Verify + release",
-      "cpp": "LearnCpp 9.1 testing · 9.3–9.4 semantic errors + error handling · 9.6 assertions · revisit the topics behind actual bugs",
       "clrs": "Review §3.1 complexity · §11.2 hashing · §12.2 tree queries · §6.5 priority queues · §17.4 amortized growth",
       "practice": "Re-solve three earlier problems without notes · try one unfamiliar problem using a familiar structure · explain correctness + complexity before coding",
       "problems": [],
       "build": "One command builds + runs regression · hand-worked fixtures + independent ledger · generated valid traces · malformed input, unknown IDs, quantity boundaries + sequence errors · deterministic output · supported messages, arithmetic rules, assumptions + limits · occupancy report + passing source revision",
-      "pass": "Someone else can build, run and reproduce the results from your instructions"
+      "pass": "Someone else can build, run and reproduce the results from your instructions",
+      "learncpp": [
+        {
+          "section": "9.1",
+          "label": "Testing",
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-testing-your-code/"
+        },
+        {
+          "section": "9.3",
+          "label": "Semantic bugs",
+          "url": "https://www.learncpp.com/cpp-tutorial/common-semantic-errors-in-c/"
+        },
+        {
+          "section": "9.4",
+          "label": "Error handling",
+          "url": "https://www.learncpp.com/cpp-tutorial/detecting-and-handling-errors/"
+        },
+        {
+          "section": "9.6",
+          "label": "Assertions",
+          "url": "https://www.learncpp.com/cpp-tutorial/assert-and-static_assert/"
+        }
+      ],
+      "primer": [],
+      "mit": []
     }
   ],
   "after": [
-    {"dates": "Jan 18–24", "clrs": "§10.2 · review §10.1", "focus": "Linked lists, stacks + queues", "result": "Implement basic list operations", "problems": [["Reverse Linked List", "reverse-linked-list"], ["Linked List Cycle", "linked-list-cycle"], ["Valid Parentheses", "valid-parentheses"]]},
-    {"dates": "Jan 25–31", "clrs": "§22.1–22.3", "focus": "Graphs, BFS + DFS", "result": "Implement both traversals", "problems": [["Flood Fill", "flood-fill"], ["Number of Islands", "number-of-islands"]]},
-    {"dates": "Feb 1–7", "clrs": "§4.1, §4.3–4.4", "focus": "Recursion, recurrences + backtracking", "result": "Trace recursion trees", "problems": [["Subsets", "subsets"], ["Permutations", "permutations"]]},
-    {"dates": "Feb 8–14", "clrs": "§15.1, §15.3", "focus": "DP states, transitions + memoization", "result": "Derive states and implement memoization + tabulation", "problems": [["Climbing Stairs", "climbing-stairs"], ["House Robber", "house-robber"]]},
-    {"dates": "Feb 15–21", "clrs": "§15.4 · §16.1–16.2", "focus": "Sequence DP, greedy + intervals", "result": "Work through LCS + activity selection · explain correctness", "problems": []},
-    {"dates": "Feb 22–28", "clrs": "§21.1–21.3 · §22.4", "focus": "Union-find + topological sorting", "result": "Implement union-find + solve a connectivity problem", "problems": [["Course Schedule", "course-schedule"]]},
-    {"dates": "Mar 1–7", "clrs": "§24.1–24.3", "focus": "Weighted shortest paths", "result": "Explain relaxation, Dijkstra assumptions + negative-edge issues", "problems": []},
-    {"dates": "Mar 8–14", "clrs": "§7.1–7.3 · §8.1–8.3", "focus": "Sorting + comparison limits", "result": "Compare quicksort, counting + radix sort · choose for the input", "problems": []}
+    {
+      "dates": "Jan 18–24",
+      "clrs": "§10.2 · review §10.1",
+      "focus": "Linked lists, stacks + queues",
+      "result": "Implement basic list operations",
+      "problems": [
+        [
+          "Reverse Linked List",
+          "reverse-linked-list"
+        ],
+        [
+          "Linked List Cycle",
+          "linked-list-cycle"
+        ],
+        [
+          "Valid Parentheses",
+          "valid-parentheses"
+        ]
+      ]
+    },
+    {
+      "dates": "Jan 25–31",
+      "clrs": "§22.1–22.3",
+      "focus": "Graphs, BFS + DFS",
+      "result": "Implement both traversals",
+      "problems": [
+        [
+          "Flood Fill",
+          "flood-fill"
+        ],
+        [
+          "Number of Islands",
+          "number-of-islands"
+        ]
+      ]
+    },
+    {
+      "dates": "Feb 1–7",
+      "clrs": "§4.1, §4.3–4.4",
+      "focus": "Recursion, recurrences + backtracking",
+      "result": "Trace recursion trees",
+      "problems": [
+        [
+          "Subsets",
+          "subsets"
+        ],
+        [
+          "Permutations",
+          "permutations"
+        ]
+      ]
+    },
+    {
+      "dates": "Feb 8–14",
+      "clrs": "§15.1, §15.3",
+      "focus": "DP states, transitions + memoization",
+      "result": "Derive states and implement memoization + tabulation",
+      "problems": [
+        [
+          "Climbing Stairs",
+          "climbing-stairs"
+        ],
+        [
+          "House Robber",
+          "house-robber"
+        ]
+      ]
+    },
+    {
+      "dates": "Feb 15–21",
+      "clrs": "§15.4 · §16.1–16.2",
+      "focus": "Sequence DP, greedy + intervals",
+      "result": "Work through LCS + activity selection · explain correctness",
+      "problems": []
+    },
+    {
+      "dates": "Feb 22–28",
+      "clrs": "§21.1–21.3 · §22.4",
+      "focus": "Union-find + topological sorting",
+      "result": "Implement union-find + solve a connectivity problem",
+      "problems": [
+        [
+          "Course Schedule",
+          "course-schedule"
+        ]
+      ]
+    },
+    {
+      "dates": "Mar 1–7",
+      "clrs": "§24.1–24.3",
+      "focus": "Weighted shortest paths",
+      "result": "Explain relaxation, Dijkstra assumptions + negative-edge issues",
+      "problems": []
+    },
+    {
+      "dates": "Mar 8–14",
+      "clrs": "§7.1–7.3 · §8.1–8.3",
+      "focus": "Sorting + comparison limits",
+      "result": "Compare quicksort, counting + radix sort · choose for the input",
+      "problems": []
+    }
   ]
 }
