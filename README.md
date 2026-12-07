@@ -8,7 +8,9 @@ Checkmarks are saved in the current browser. The site stays light and runs witho
 
 ## Update the plan
 
-Edit `data/plan.json` for weekly tasks and budgets, and `tools/build.py` for the page content. Regenerate the checked-in HTML:
+Edit `data/plan.json` for weekly tasks and budgets, `data/cpp-roadmap.json` for the C++ roadmap, and `tools/build.py` for page content
+
+Regenerate the checked-in HTML:
 
     python tools/build.py
     python tools/check.py

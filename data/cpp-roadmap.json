@@ -1,0 +1,80 @@
+{
+  "weeks": [
+    {
+      "n": 1,
+      "dates": "Dec 7–13",
+      "title": "Small programs",
+      "cpp": "LearnCpp 2.1–2.5 functions + scope · 2.8, 2.11–2.12 files + headers · 4.4–4.6 integers · 8.2, 8.5–8.6, 8.8, 8.10 control flow · 13.7–13.10 structs · 16.1–16.2 vectors",
+      "clrs": "§2.1 insertion sort · §2.2 analysis · §3.1 asymptotic notation",
+      "practice": "Trace and implement insertion sort · compare constant, logarithmic, linear and quadratic work · state a loop invariant",
+      "problems": [["1480 · Running Sum of 1d Array", "running-sum-of-1d-array"], ["485 · Max Consecutive Ones", "max-consecutive-ones"], ["121 · Best Time to Buy and Sell Stock", "best-time-to-buy-and-sell-stock"]],
+      "build": "Event + order structs · process handwritten adds · print the orders · separate declarations and implementations",
+      "pass": "From an empty file, process a vector of records, return a result and handle empty input · explain time and space costs"
+    },
+    {
+      "n": 2,
+      "dates": "Dec 14–20",
+      "title": "Lookup + book updates",
+      "cpp": "LearnCpp 12.3–12.9 references, pointers, null + const · 13.6 scoped enums · 16.3–16.4, 16.6, 16.8 vector access + traversal · Primer §11.1, §11.3–11.4 associative + unordered containers",
+      "clrs": "§10.1 stacks + queues · §11.1 direct addressing · §11.2 hashing",
+      "practice": "Trace stacks + queues · compare linear search, direct indexing and hashing · explain collisions and expected vs worst-case lookup · choose value, reference or const reference",
+      "problems": [["217 · Contains Duplicate", "contains-duplicate"], ["242 · Valid Anagram", "valid-anagram"], ["1 · Two Sum", "two-sum"]],
+      "build": "Add, Execute, Cancel, Delete · remaining order quantity + price-level totals · rules for duplicate IDs, unknown IDs and excessive reductions · 20-event manual ledger",
+      "pass": "Every event matches the ledger · explain each container choice and state-changing function · rewrite Two Sum without the old solution"
+    },
+    {
+      "n": 3,
+      "dates": "Dec 21–27",
+      "title": "Binary parsing + independent checks",
+      "cpp": "LearnCpp O.2–O.3 bits + masks · 10.1–10.6 conversions + casts · 16.10 vector size + capacity · 18.2–18.3 iterators + algorithms · Primer §8.2 file I/O",
+      "clrs": "§2.3 divide-and-conquer + merge sort · §17.4 dynamic tables",
+      "practice": "Implement binary search with clear boundary rules · trace merge sort and its memory cost · explain amortized vector append and iterator/reference invalidation",
+      "problems": [["704 · Binary Search", "binary-search"], ["35 · Search Insert Position", "search-insert-position"], ["88 · Merge Sorted Array", "merge-sorted-array"]],
+      "build": "Read framed input · decode the initial ITCH events with byte-order + length checks · separate parsing from book updates · write a slow vector ledger and compare after every accepted event",
+      "pass": "Known bytes decode exactly · truncated input fails predictably · both books agree on the same event trace"
+    },
+    {
+      "n": 4,
+      "dates": "Dec 28–Jan 3",
+      "title": "Trees + software trading loop",
+      "cpp": "LearnCpp 14.2–14.5 classes, members, const + access · 14.9–14.11 constructors + initialization · review 12.12 before returning references",
+      "clrs": "§12.1–12.3 BSTs, queries, insertion + deletion · §13.1–13.2 red-black properties + rotations",
+      "practice": "Trace BST operations and rotations · relate cost to height · write a recursive traversal · compare sorted prices with an unsorted scan · full custom red-black deletion can wait",
+      "problems": [["104 · Maximum Depth of Binary Tree", "maximum-depth-of-binary-tree"], ["94 · Binary Tree Inorder Traversal", "binary-tree-inorder-traversal"], ["100 · Same Tree", "same-tree"]],
+      "build": "Remove the best price and find the next · best-level OBI with threshold, missing-side + zero-depth rules · deterministic buy/sell/hold · NEW → ACK → partial FILL → CANCEL → CANCELED simulator · position + remaining own-order quantity",
+      "pass": "A handwritten trace covers the complete software loop · explain every state transition"
+    },
+    {
+      "n": 5,
+      "dates": "Jan 4–10",
+      "title": "Heaps + historical replay",
+      "cpp": "LearnCpp 14.14 copying · 15.4 destructors · 22.1, 22.5 ownership + unique_ptr · Primer §9.6 container adaptors · keep ordinary values and containers where they fit",
+      "clrs": "§6.1–6.3 heaps + construction · §6.5 priority queues",
+      "practice": "Implement heap insertion + removal with a vector · explain arbitrary-item removal · compare heap, tree, hash and vector operations · re-solve the weakest earlier problem",
+      "problems": [["703 · Kth Largest Element in a Stream", "kth-largest-element-in-a-stream"], ["1046 · Last Stone Weight", "last-stone-weight"]],
+      "build": "Support A/F/E/C/X/D/U · replay a small historical sample from known state · test replacements, partial executions, best-level removal + fills while cancel is pending · define unsupported-event, gap, duplicate + reset rules · record peak live orders and price levels",
+      "pass": "Replay is explainable and agrees with independent checks · unsupported behavior has an explicit result · keep the sample small enough to debug"
+    },
+    {
+      "n": 6,
+      "dates": "Jan 11–17",
+      "title": "Verify + release",
+      "cpp": "LearnCpp 9.1 testing · 9.3–9.4 semantic errors + error handling · 9.6 assertions · revisit the topics behind actual bugs",
+      "clrs": "Review §3.1 complexity · §11.2 hashing · §12.2 tree queries · §6.5 priority queues · §17.4 amortized growth",
+      "practice": "Re-solve three earlier problems without notes · try one unfamiliar problem using a familiar structure · explain correctness + complexity before coding",
+      "problems": [],
+      "build": "One command builds + runs regression · hand-worked fixtures + independent ledger · generated valid traces · malformed input, unknown IDs, quantity boundaries + sequence errors · deterministic output · supported messages, arithmetic rules, assumptions + limits · occupancy report + passing source revision",
+      "pass": "Someone else can build, run and reproduce the results from your instructions"
+    }
+  ],
+  "after": [
+    {"dates": "Jan 18–24", "clrs": "§10.2 · review §10.1", "focus": "Linked lists, stacks + queues", "result": "Implement basic list operations", "problems": [["Reverse Linked List", "reverse-linked-list"], ["Linked List Cycle", "linked-list-cycle"], ["Valid Parentheses", "valid-parentheses"]]},
+    {"dates": "Jan 25–31", "clrs": "§22.1–22.3", "focus": "Graphs, BFS + DFS", "result": "Implement both traversals", "problems": [["Flood Fill", "flood-fill"], ["Number of Islands", "number-of-islands"]]},
+    {"dates": "Feb 1–7", "clrs": "§4.1, §4.3–4.4", "focus": "Recursion, recurrences + backtracking", "result": "Trace recursion trees", "problems": [["Subsets", "subsets"], ["Permutations", "permutations"]]},
+    {"dates": "Feb 8–14", "clrs": "§15.1, §15.3", "focus": "DP states, transitions + memoization", "result": "Derive states and implement memoization + tabulation", "problems": [["Climbing Stairs", "climbing-stairs"], ["House Robber", "house-robber"]]},
+    {"dates": "Feb 15–21", "clrs": "§15.4 · §16.1–16.2", "focus": "Sequence DP, greedy + intervals", "result": "Work through LCS + activity selection · explain correctness", "problems": []},
+    {"dates": "Feb 22–28", "clrs": "§21.1–21.3 · §22.4", "focus": "Union-find + topological sorting", "result": "Implement union-find + solve a connectivity problem", "problems": [["Course Schedule", "course-schedule"]]},
+    {"dates": "Mar 1–7", "clrs": "§24.1–24.3", "focus": "Weighted shortest paths", "result": "Explain relaxation, Dijkstra assumptions + negative-edge issues", "problems": []},
+    {"dates": "Mar 8–14", "clrs": "§7.1–7.3 · §8.1–8.3", "focus": "Sorting + comparison limits", "result": "Compare quicksort, counting + radix sort · choose for the input", "problems": []}
+  ]
+}

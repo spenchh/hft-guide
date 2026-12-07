@@ -211,7 +211,7 @@ MONTHS=[
 month_for_week={w["n"]:m for m in MONTHS for w in WEEKS if w["n"] in m[4] and m[0]!="june"}
 path="index.html"
 home='<ol class="steps">'
-home+='<li><h3>'+a(path,"reading/cpp.html","[ C++ ↗ ]")+'</h3><p>Data structures and algorithms</p><div class="links">'+materials("learncpp","primer","ppp","cppref","leetcode","mit6006","clrs")+a(path,"reading/algorithms.html","DSA")+'</div></li>'
+home+='<li><h3>'+a(path,"reading/cpp.html","[ C++ ↗ ]")+'</h3><p>Data structures and algorithms</p><div class="links">'+a(path,"reading/cpp-roadmap.html","C++ roadmap")+materials("learncpp","primer","ppp","cppref","leetcode","mit6006","clrs")+a(path,"reading/algorithms.html","DSA")+'</div></li>'
 home+='<li><h3>'+a(path,"reading/architecture.html","[ Computer architecture ↗ ]")+'</h3><p>CPUs, GPUs, caches, memory</p><div class="links">'+materials("eth","caqa","ostep")+a(path,"reading/index.html","Textbooks")+'</div></li>'
 home+='<li><h3>'+a(path,"reading/digital-design.html","[ Digital design + SV ↗ ]")+'</h3><p>Logic, registers, and RTL</p><div class="links">'+materials("hdlbits","logicode","ddca")+a(path,"reading/fpga.html","FPGA Resources")+materials("rtl","gotchas","sva")+'</div></li>'
 home+='<li><h3>'+a(path,"project/index.html","[ Trading pipeline ↗ ]")+'</h3><p>Build the RTL and reduce latency</p><div class="links">'+a(path,"project/index.html","Project steps")+materials("itch","mold","obi","obi-example","cocotb","verilator")+'</div></li>'
@@ -738,8 +738,34 @@ for slug,title,lede,budget,parts,links,done in READING:
     if slug=="cpp":
         body+="<h2>Pick one</h2><p>LearnCpp or Principles & Practice for the first pass · C++ Primer as a reference</p>"
     body+="<h2>Checks</h2>"+checks(done,"reading-check-"+slug)
-    body+="<div class='links'>"+''.join(ext(url,label) for url,label in links)+a(path,"roadmap/weeks.html","Weekly plan")+"</div>"
+    body+="<div class='links'>"+''.join(ext(url,label) for url,label in links)+(a(path,"reading/cpp-roadmap.html","C++ roadmap") if slug=="cpp" else "")+a(path,"roadmap/weeks.html","Weekly plan")+"</div>"
     page(path,title,"reading",lede,body,("reading/index.html","Reading"))
+
+path="reading/cpp-roadmap.html"
+cpp_plan=json.loads((ROOT/"data/cpp-roadmap.json").read_text(encoding="utf8"))
+def problem_links(problems):
+    return ' · '.join(ext("https://leetcode.com/problems/"+slug+"/",label) for label,slug in problems)
+body="<p class='note'>Jan 18 · checked C++ golden model + a first pass through the DSA it uses</p>"
+body+="<div class='links'>"+materials("learncpp","clrs","primer","mit6006")+"</div>"
+body+="<p>LearnCpp for the language · CLRS third edition for DSA · Primer fifth edition as a reference · LeetCode for practice</p>"
+body+="<h2>Daily template</h2>"+table(["Weeks","C++","DSA + LeetCode","Project"],[["1–2","75 min","45 min","60 min"],["3–6","45 min","45 min","90 min"]])
+body+="<p>Six days of new work · seventh day for review + unfinished tasks · project work counts as C++ practice · MIT lectures replace reading when needed</p>"
+body+="<p class='note'>Three hours/day = 18 h before review · use this template during breaks<br>School weeks stay inside the main 10–12 h budget across all tracks · these hours are not extra</p>"
+body+="<div class='links'>"+a(path,"roadmap/budget.html","Time plan")+''.join(a(path,"reading/cpp-roadmap.html#week-"+str(w["n"]),"Week "+str(w["n"])) for w in cpp_plan["weeks"])+"</div>"
+for w in cpp_plan["weeks"]:
+    body+=f'<h2 id="week-{w["n"]}">Week {w["n"]} · {esc(w["title"])}</h2><p class="small">{esc(w["dates"])}</p><dl>'
+    for label,key in [("C++","cpp"),("CLRS · 3e","clrs"),("Practice","practice"),("Build","build"),("Pass by Sunday","pass")]:
+        body+="<dt>"+esc(label)+"</dt><dd>"+esc(w[key])+"</dd>"
+    body+="</dl>"
+    if w["problems"]: body+="<div class='links'>"+problem_links(w["problems"])+"</div>"
+body+="<h2>Jan 18 · release</h2><p>Run the final regression · tag the golden-model release · save the source revision, occupancy results and instructions</p>"
+body+="<h2>After Jan 18</h2><p>Broader interview DSA alongside RTL · one introductory pass + practice each week · carry difficult topics forward</p>"
+body+=table(["Week","CLRS · 3e","Focus + result"],[[esc(w["dates"]),esc(w["clrs"]),esc(w["focus"])+"<br>"+esc(w["result"])+( "<br>"+problem_links(w["problems"]) if w["problems"] else "")] for w in cpp_plan["after"]])
+body+="<h2>Know it when</h2><p>Trace it · implement the basic operations · explain the costs · handle a changed problem without copying an example</p>"
+body+="<h2>If the week slips</h2><p>Use the review day · reduce new LeetCode problems · defer the custom heap · protect independent correctness checks + the reproducible release</p>"
+body+="<div class='links'>"+a(path,"project/golden-model.html","Golden model")+a(path,"reading/algorithms.html","DSA")+a(path,"roadmap/weeks.html","Weekly plan")+"</div>"
+page(path,"C++ roadmap","reading","Dec 7, 2026 — Jan 18, 2027",body,("reading/cpp.html","C++"))
+
 path="reading/architecture.html"
 body="<p class='note'>3 focused hours + class/project practice</p>"
 body+="<h2>Computer Architecture: A Quantitative Approach</h2><p>Seventh edition · 1.9–1.10 performance · Appendix B caches · C.1–C.3 pipeline hazards</p>"
